@@ -8,7 +8,7 @@ const defaults = {
   hero_autoplay: true,
   transitions: false,
   reveals: true,
-  cursor: true,
+  cursor: false,
   parallax: false,
   marquee_speed: 1,
   gallery_seconds: 0.85,

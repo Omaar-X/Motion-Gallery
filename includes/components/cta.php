@@ -18,11 +18,11 @@ $links = social_links($site);
       <p class="lede" data-reveal><?= e($c['text'] ?? '') ?></p>
       <?php if ($mail !== ''): ?>
         <a class="btn btn--primary btn--lg" href="mailto:<?= e($mail) ?>" data-magnetic data-reveal>
-          <span class="btn__label"><?= e($c['button']['label'] ?? 'Start a conversation') ?></span><?= icon('arrow-up-right', 'icon btn__icon') ?>
+          <span class="btn__label"><?= e($c['button']['label'] ?? 'Start a conversation') ?></span>
         </a>
       <?php else: ?>
         <a class="btn btn--primary btn--lg" href="<?= e(url('contact')) ?>" data-magnetic data-reveal>
-          <span class="btn__label"><?= e($c['button']['label'] ?? 'Start a conversation') ?></span><?= icon('arrow-right', 'icon btn__icon') ?>
+          <span class="btn__label"><?= e($c['button']['label'] ?? 'Start a conversation') ?></span>
         </a>
       <?php endif; ?>
     </div>

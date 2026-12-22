@@ -42,7 +42,7 @@ component('header', ['active' => '']);
         : 'The page you are looking for has moved, or never existed.' ?>
     </p>
     <a class="btn btn--primary" href="<?= e(url('/')) ?>" data-magnetic>
-      <span class="btn__label">Back to the gallery</span><?= icon('arrow-right', 'icon btn__icon') ?>
+      <span class="btn__label">Back to the gallery</span>
     </a>
   </div>
 </main>

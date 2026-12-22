@@ -163,7 +163,7 @@
             "ah-09",
             "ah-07",
             "ah-04",
-            "ah-05"
+            "ah-02"
         ],
         "labels": [],
         "focus": {
@@ -172,9 +172,13 @@
             "ah-09": "40% 50%",
             "ah-07": "86% 55%",
             "ah-04": "14% 55%",
-            "ah-05": "84% 45%"
+            "ah-02": "50% 50%"
         },
-        "intro": "Six views from the collection. Select one to see it full screen, with its notes."
+        "intro": "Six views from the collection. Select one to see it full screen, with its notes.",
+        "more": {
+            "label": "View all artworks",
+            "href": "/gallery"
+        }
     },
     "exhibition": {
         "heading": "In the main hall",

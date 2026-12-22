@@ -1,6 +1,6 @@
 <?php
 /**
- * Fixed dark header (wordmark left and leading home, navigation centred, search right) + full-screen mobile menu + search button (opens the search panel; a plain link to /search without JS).
+ * Fixed ivory header (transparent over the homepage photograph until the visitor scrolls; wordmark left, navigation centred, search right) + full-screen mobile menu + search button (opens the search panel; a plain link to /search without JS).
  * Vars: $active (navigation.json "key" of the current page; collection pages use "collections")
  */
 declare(strict_types=1);

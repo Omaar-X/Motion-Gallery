@@ -34,7 +34,7 @@ $meta = real_items($f['meta'] ?? []);
 
       <?php if (!empty($f['cta']['label'])): ?>
         <a class="btn btn--primary" href="<?= e(safe_href($f['cta']['href'] ?? '/')) ?>" data-magnetic data-reveal>
-          <span class="btn__label"><?= e($f['cta']['label']) ?></span><?= icon('arrow-right', 'icon btn__icon') ?>
+          <span class="btn__label"><?= e($f['cta']['label']) ?></span>
         </a>
       <?php endif; ?>
     </div>

@@ -28,7 +28,7 @@ if ($items === []) {
       </div>
       <div class="collections__aside">
         <p class="lede" data-reveal><?= e($data['intro'] ?? '') ?></p>
-        <p class="collections__hint" aria-hidden="true"><span data-collections-hint>Swipe</span><?= icon('arrow-right', 'icon') ?></p>
+        <p class="collections__hint" aria-hidden="true"><span data-collections-hint>Swipe</span></p>
       </div>
     </div>
 

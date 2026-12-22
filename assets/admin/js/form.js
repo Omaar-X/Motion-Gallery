@@ -148,6 +148,7 @@ export function mountForm(root, start, { onchange = () => {}, before = null, aft
     switch (f.type) {
       case 'text': return text('text');
       case 'email': return text('email', { autocomplete: 'off' });
+      case 'date': return text('date');
       case 'phone': return text('tel', { autocomplete: 'off' });
       case 'url': return text('url', { placeholder: f.placeholder || 'https://' });
       case 'profile': return text('text', { placeholder: 'https:// … or @name', autocapitalize: 'none' });

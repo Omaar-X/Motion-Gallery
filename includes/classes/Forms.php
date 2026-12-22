@@ -71,7 +71,7 @@ final class Forms
                     $f('hero:lede', 'area', 'Introduction', ['max' => 240]),
                 ], $cta('hero:primary_cta', 'First button'), $cta('hero:secondary_cta', 'Second button'))],
                 ['title' => 'Sections: order and visibility', 'help' => 'The hero always comes first.', 'fields' => [
-                    $f('home:sections', 'order', 'Homepage sections', ['options' => ['explore' => 'The collection (two pictures)', 'works' => 'Selected works', 'exhibition' => 'Featured exhibition (dark band)', 'marquee' => 'Moving text (marquee)', 'statement' => 'Manifesto', 'collections' => 'Featured collections', 'featured' => 'Featured images', 'frames' => 'Frames',
+                    $f('home:sections', 'order', 'Homepage sections', ['options' => ['explore' => 'The collection (two pictures)', 'works' => 'Selected works', 'exhibition' => 'Featured exhibition (dark band)', 'artists' => 'Featured artists (hidden until one is published)', 'exhibitions' => 'Exhibitions (hidden until one is published)', 'marquee' => 'Moving text (marquee)', 'statement' => 'Manifesto', 'collections' => 'Featured collections', 'featured' => 'Featured images', 'frames' => 'Frames',
                         'feature' => 'Now showing', 'approach' => 'Approach', 'about' => 'Studio and statistics', 'quotes' => 'Quotes', 'cta' => 'Closing invitation'], 'defaults' => HOME_SECTIONS]),
                 ]],
                 ['title' => 'The collection (two pictures)', 'closed' => true, 'help' => 'Two pictures side by side, the first one wider, each with a title and one line beneath it. The whole picture is the link.', 'fields' => [
@@ -96,6 +96,42 @@ final class Forms
                     $f('home:exhibition.image', 'image', 'Wide picture', ['focus' => 'home:exhibition.focus', 'help' => 'A wide landscape or panorama works best.']),
                     $f('home:exhibition.alt', 'text', 'Alternative text of the picture', ['max' => 200]),
                 ], $cta('home:exhibition.cta', 'Link'))],
+                ['title' => 'Featured artists', 'closed' => true, 'help' => 'Real artists only. The section stays hidden on the website until at least one artist is published (switch "Published" on). Drag to change the order.', 'fields' => [
+                    $f('artists:heading', 'text', 'Section title', ['max' => 80, 'placeholder' => 'Featured artist']),
+                    $f('artists:intro', 'text', 'Short line beside the title', ['max' => 160]),
+                    $f('artists:items', 'list', 'Artists', ['item' => 'Artist', 'name' => 'name', 'max' => 12, 'thumb' => 'portrait', 'fields' => [
+                        $f('portrait', 'image', 'Portrait', ['half' => true, 'focus' => 'portrait_focus']),
+                        $f('work', 'image', 'Selected artwork', ['half' => true, 'focus' => 'work_focus']),
+                        $f('name', 'text', 'Name', ['max' => 80, 'required' => true, 'half' => true]),
+                        $f('work_title', 'text', 'Title of the artwork', ['max' => 100, 'half' => true]),
+                        $f('bio', 'area', 'Short biography', ['max' => 700]),
+                        $f('statement', 'area', 'Artist statement', ['max' => 500]),
+                        $f('cta.label', 'text', 'Button text', ['max' => 40, 'half' => true, 'placeholder' => 'Explore the artworks']),
+                        $f('cta.href', 'link', 'Button opens', ['half' => true]),
+                        $f('portrait_alt', 'text', 'Alternative text of the portrait', ['max' => 200, 'half' => true]),
+                        $f('work_alt', 'text', 'Alternative text of the artwork', ['max' => 200, 'half' => true]),
+                        $f('visible', 'toggle', 'Published', ['default' => false]),
+                    ]]),
+                ]],
+                ['title' => 'Exhibitions', 'closed' => true, 'help' => 'Real exhibitions only. Upcoming, ongoing and past are worked out from the dates (Asia/Dhaka time); "Status" overrides that. The section stays hidden until one exhibition is published.', 'fields' => [
+                    $f('exhibitions:heading', 'text', 'Section title', ['max' => 80, 'placeholder' => 'Exhibitions']),
+                    $f('exhibitions:intro', 'text', 'Short line beside the title', ['max' => 160]),
+                    $f('exhibitions:show_past', 'toggle', 'Also list past exhibitions', ['default' => true]),
+                    $f('exhibitions:items', 'list', 'Exhibitions', ['item' => 'Exhibition', 'name' => 'title', 'max' => 24, 'thumb' => 'image', 'fields' => [
+                        $f('image', 'image', 'Banner', ['focus' => 'focus', 'help' => 'A landscape picture, about 16:10.']),
+                        $f('title', 'text', 'Title', ['max' => 100, 'required' => true, 'half' => true]),
+                        $f('artist', 'text', 'Artist(s)', ['max' => 120, 'half' => true]),
+                        $f('start', 'date', 'Opens', ['half' => true]),
+                        $f('end', 'date', 'Closes', ['half' => true]),
+                        $f('venue', 'text', 'Venue', ['max' => 120, 'half' => true]),
+                        $f('status', 'select', 'Status', ['options' => ['auto' => 'From the dates', 'upcoming' => 'Upcoming', 'ongoing' => 'Ongoing', 'past' => 'Past'], 'default' => 'auto', 'half' => true]),
+                        $f('text', 'area', 'Description', ['max' => 600]),
+                        $f('cta.label', 'text', 'Button text', ['max' => 40, 'half' => true, 'placeholder' => 'Explore the exhibition']),
+                        $f('cta.href', 'link', 'Button opens', ['half' => true]),
+                        $f('alt', 'text', 'Alternative text of the banner', ['max' => 200]),
+                        $f('visible', 'toggle', 'Published', ['default' => false]),
+                    ]]),
+                ]],
                 ['title' => 'Moving text (marquee)', 'closed' => true, 'fields' => [
                     $f('home:marquee', 'words', 'Words', ['max' => 40, 'items' => 20, 'help' => 'Separate with commas.']),
                     $f('motion:marquee_speed', 'range', 'Speed', ['min' => 0.3, 'max' => 3, 'step' => 0.1, 'default' => 1, 'unit' => '×']),
@@ -643,6 +679,13 @@ final class Forms
                     $fail('please choose where the link leads.');
                 } elseif ($s !== '' && !preg_match('#^(https?://[^\s<>"]+|mailto:[^\s<>"]+|tel:[+\d\s()-]+|\#[A-Za-z][\w-]*|/(?!/)[^\s<>"\\\\]*)$#i', $s)) {
                     $fail('a page like /gallery or a complete address that starts with https://');
+                }
+                return $s;
+            case 'date':
+                $s = Text::clean($v);
+                if ($s !== '' && (!preg_match('/^(\d{4})-(\d{2})-(\d{2})$/', $s, $m) || !checkdate((int) $m[2], (int) $m[3], (int) $m[1]))) {
+                    $fail('a date like 2027-03-14.');
+                    return '';
                 }
                 return $s;
             case 'focus':

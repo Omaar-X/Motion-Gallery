@@ -31,12 +31,26 @@ export function initHeader() {
 
   const menuLinks = qsa('[data-menu-link]', menu);
   let menuOpen = false;
+  let lockedY = 0;
+  // Scroll lock that also holds on iOS Safari (overflow:hidden alone does not stop touch scrolling there).
+  const lock = (on) => {
+    const body = document.body;
+    if (on) {
+      lockedY = window.scrollY;
+      Object.assign(body.style, { position: 'fixed', top: `-${lockedY}px`, left: '0', right: '0', width: '100%' });
+    } else if (body.style.position === 'fixed') {
+      Object.assign(body.style, { position: '', top: '', left: '', right: '', width: '' });
+      window.scrollTo({ top: lockedY, behavior: 'instant' });
+    }
+  };
 
   const setOpen = (open) => {
     menuOpen = open;
     toggle.setAttribute('aria-expanded', String(open));
     menu.classList.toggle('is-open', open);
+    header.classList.toggle('is-menu', open);
     root.classList.toggle('menu-open', open);
+    lock(open);
     if (open) {
       menu.removeAttribute('inert');
       window.setTimeout(() => { if (menuOpen) menuLinks[0]?.focus({ preventScroll: true }); }, 350);

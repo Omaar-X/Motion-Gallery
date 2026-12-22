@@ -328,7 +328,7 @@ function image_versions(mixed $path): array
 }
 
 /** Homepage sections below the hero, in their default order. key (= component) => visible by default */
-const HOME_SECTIONS = ['explore' => true, 'works' => true, 'exhibition' => true, 'marquee' => false, 'statement' => false, 'collections' => false, 'featured' => false, 'frames' => false, 'feature' => false, 'approach' => false, 'about' => false, 'quotes' => false, 'cta' => false];
+const HOME_SECTIONS = ['explore' => true, 'works' => true, 'exhibition' => true, 'artists' => true, 'exhibitions' => true, 'marquee' => false, 'statement' => false, 'collections' => false, 'featured' => false, 'frames' => false, 'feature' => false, 'approach' => false, 'about' => false, 'quotes' => false, 'cta' => false];
 /**
  * Homepage "Selected Works": the chosen published gallery images that have a real picture, in the chosen order, each with
  * its small label (home.json › works.labels, else the gallery category) and crop point (works.focus). The same list feeds
@@ -517,33 +517,44 @@ function viewer_page(array $page, array $image): array
  */
 function icon(string $name, string $class = 'icon'): string
 {
+    // One hand: a 20 × 20 grid, 1.25 line, square ends and corners. Drawn at 20px, so a line is 1.25px on screen.
     static $paths = [
-        'arrow-right'    => '<path d="M2.5 12h18.2M14.6 6.3c1.5 2.6 3.6 4.7 6.3 5.7-2.7 1-4.8 3.1-6.3 5.7"/>',
-        'arrow-left'     => '<path d="M21.5 12H3.3M9.4 6.3C7.9 8.9 5.8 11 3.1 12c2.7 1 4.8 3.1 6.3 5.7"/>',
-        'arrow-up-right' => '<path d="M5 19 18.3 5.7M10.2 5.4c2.9.6 5.6.7 8.3.1-.6 2.7-.5 5.4.1 8.3"/>',
-        'arrow-down'     => '<path d="M12 2.5v18.2M6.3 14.6c2.6 1.5 4.7 3.6 5.7 6.3 1-2.7 3.1-4.8 5.7-6.3"/>',
-        'arrow-up'       => '<path d="M12 21.5V3.3M6.3 9.4C8.9 7.9 11 5.8 12 3.1c1 2.7 3.1 4.8 5.7 6.3"/>',
-        'search'         => '<circle cx="10.2" cy="10.2" r="6.4"/><path d="M6.9 8.6a3.6 3.6 0 0 1 2.5-2.3M14.9 14.9l6 6"/>',
-        // fullscreen viewer
-        'close'      => '<path d="M5.2 5.2l13.6 13.6M18.8 5.2 5.2 18.8"/>',
-        'plus'       => '<path d="M12 5.5v13M5.5 12h13"/>',
-        'minus'      => '<path d="M5.5 12h13"/>',
-        'zoom'       => '<circle cx="10.5" cy="10.5" r="6.4"/><path d="M15.2 15.2l5.6 5.6M10.5 7.8v5.4M7.8 10.5h5.4"/>',
-        'play'       => '<path d="M8 5.2v13.6L19 12z"/>',
-        'pause'      => '<path d="M8.6 5.5v13M15.4 5.5v13"/>',
-        'loop'       => '<path d="M4.2 12a7.8 7.8 0 0 1 13.4-5.4M19.8 12a7.8 7.8 0 0 1-13.4 5.4M14.6 6.4c1.2.4 2.2.4 3.4.1.2-1.2.1-2.3-.3-3.4M9.4 17.6c-1.2-.4-2.2-.4-3.4-.1-.2 1.2-.1 2.3.3 3.4"/>',
-        'info'       => '<circle cx="12" cy="12" r="8.6"/><path d="M12 10.4v6.1M10.3 16.5h3.4M10.6 10.4H12M12 7.2v.6"/>',
-        'share'      => '<path d="M12 15.5V3.6M8.2 7.3c1.6-.8 2.9-2 3.8-3.7.9 1.7 2.2 2.9 3.8 3.7M6 10.5v9.5h12v-9.5"/>',
-        'link'       => '<path d="M10 14a4 4 0 0 0 5.7 0l2.8-2.8a4 4 0 0 0-5.7-5.7L11.6 6.7M14 10a4 4 0 0 0-5.7 0l-2.8 2.8a4 4 0 0 0 5.7 5.7l1.2-1.2"/>',
-        'fullscreen' => '<path d="M4 9.5V4h5.5M14.5 4H20v5.5M20 14.5V20h-5.5M9.5 20H4v-5.5"/>',
-        'eye-off'    => '<path d="M4 4l16 16M9.9 6.2A8.6 8.6 0 0 1 12 6c5 0 8.5 6 8.5 6a15 15 0 0 1-2.6 3.1M6.4 8A15.5 15.5 0 0 0 3.5 12S7 18 12 18a8 8 0 0 0 3.4-.8M10 10a2.9 2.9 0 0 0 4 4"/>',
-        'film'       => '<path d="M3.5 5.5h17v13h-17zM3.5 9h17M3.5 15h17M7.3 5.5V9M12 5.5V9M16.7 5.5V9M7.3 15v3.5M12 15v3.5M16.7 15v3.5"/>',
+        'arrow-right'    => '<path d="M2.5 10H17M12.75 5.75 17 10l-4.25 4.25"/>',
+        'arrow-left'     => '<path d="M17.5 10H3M7.25 5.75 3 10l4.25 4.25"/>',
+        'arrow-up-right' => '<path d="M5 15 14.75 5.25M8.25 5.25h6.5v6.5"/>',
+        'arrow-down'     => '<path d="M10 2.5V17M5.75 12.75 10 17l4.25-4.25"/>',
+        'arrow-up'       => '<path d="M10 17.5V3M5.75 7.25 10 3l4.25 4.25"/>',
+        'search'         => '<circle cx="8.75" cy="8.75" r="5.75"/><path d="M13 13l4.5 4.5"/>',
+        'close'          => '<path d="M4.25 4.25l11.5 11.5M15.75 4.25l-11.5 11.5"/>',
+        'plus'           => '<path d="M10 4v12M4 10h12"/>',
+        'minus'          => '<path d="M4 10h12"/>',
+        'zoom'           => '<circle cx="8.75" cy="8.75" r="5.75"/><path d="M13 13l4.5 4.5M8.75 6.25v5M6.25 8.75h5"/>',
+        'play'           => '<path d="M6.25 4.25v11.5L15.75 10z"/>',
+        'pause'          => '<path d="M7.25 4.5v11M12.75 4.5v11"/>',
+        'loop'           => '<path d="M3.5 9V6.25H16M13.25 3.5 16 6.25 13.25 9M16.5 11v2.75H4M6.75 16.5 4 13.75 6.75 11"/>',
+        'info'           => '<circle cx="10" cy="10" r="7"/><path d="M10 9.25v4.5M10 6.25v1.25"/>',
+        'share'          => '<path d="M10 12.5V2.75M6.75 6 10 2.75 13.25 6M7 8.75H4.5v8h11v-8H13"/>',
+        'link'           => '<path d="M8.5 11.5a3.2 3.2 0 0 0 4.55 0l2.9-2.9a3.2 3.2 0 0 0-4.55-4.55l-1.2 1.2M11.5 8.5a3.2 3.2 0 0 0-4.55 0l-2.9 2.9a3.2 3.2 0 0 0 4.55 4.55l1.2-1.2"/>',
+        'fullscreen'     => '<path d="M3.25 7.5V3.25H7.5M12.5 3.25h4.25V7.5M16.75 12.5v4.25H12.5M7.5 16.75H3.25V12.5"/>',
+        'eye-off'        => '<path d="M2.25 10S5 5.25 10 5.25 17.75 10 17.75 10 15 14.75 10 14.75 2.25 10 2.25 10zM4 16 16 4"/><circle cx="10" cy="10" r="2.25"/>',
+        'film'           => '<path d="M2.5 6h4v8h-4zM8 6h4v8H8zM13.5 6h4v8h-4z"/>',
+        'chevron-left'   => '<path d="M12.25 4.5 6.75 10l5.5 5.5"/>',
+        'chevron-right'  => '<path d="M7.75 4.5l5.5 5.5-5.5 5.5"/>',
+        'facebook'       => '<path d="M14 3h-1.5A2.75 2.75 0 0 0 9.75 5.75V17.5M6.5 9.5H13"/>',
+        'instagram'      => '<rect x="3" y="3" width="14" height="14" rx="3.75"/><circle cx="10" cy="10" r="3.25"/><circle cx="14" cy="6" r=".7" fill="currentColor" stroke="none"/>',
+        'whatsapp'       => '<path d="M3 17l1.05-3.6A7 7 0 1 1 6.7 16z"/><path d="M7.6 6.9c-.5.9-.2 2.2 1 3.6s2.7 2.2 3.8 1.9l.6-1.2-1.6-.9-.8.6c-.6-.3-1.2-1-1.4-1.6l.6-.7-.7-1.7z"/>',
+        'linkedin'       => '<path d="M4.5 8v8.5M4.5 4v1.25M8.5 16.5V8M8.5 11.25a3.25 3.25 0 0 1 6.5 0v5.25"/>',
+        'youtube'        => '<rect x="2.25" y="4.75" width="15.5" height="10.5" rx="2.75"/><path d="M8.5 7.6v4.8l4-2.4z"/>',
+        'mail'           => '<path d="M2.75 4.75h14.5v10.5H2.75zM3 5.25l7 5.5 7-5.5"/>',
+        'phone'          => '<path d="M7.1 3 4.7 3.6c-.7 1.6-.2 4.7 2.6 8s5.7 4.8 7.4 4.6l1.7-2-3-2.3-1.6 1.2c-1.5-.8-2.9-2.4-3.5-4l1.4-1.4z"/>',
+        'pin'            => '<path d="M10 17.5S4.75 12.4 4.75 8.1a5.25 5.25 0 0 1 10.5 0c0 4.3-5.25 9.4-5.25 9.4z"/><circle cx="10" cy="8.1" r="1.9"/>',
+        'clock'          => '<circle cx="10" cy="10" r="7"/><path d="M10 6v4l2.75 1.75"/>',
     ];
     if (!isset($paths[$name])) {
         return '';
     }
-    return '<svg class="' . e($class) . '" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor"'
-        . ' stroke-width="1.3" stroke-linecap="butt" stroke-linejoin="miter" aria-hidden="true" focusable="false">'
+    return '<svg class="' . e($class) . '" viewBox="0 0 20 20" width="20" height="20" fill="none" stroke="currentColor"'
+        . ' stroke-width="1.25" stroke-linecap="butt" stroke-linejoin="miter" aria-hidden="true" focusable="false">'
         . $paths[$name] . '</svg>';
 }
 
@@ -617,4 +628,68 @@ function contact_info(array $site): array
         'name'     => trim((string) ($site['business_name'] ?? '')),
         'hours'    => trim((string) ($site['hours'] ?? '')),
     ];
+}
+
+/* ---------------------------------------------------------------- exhibitions (Phase 07) */
+
+/** "upcoming", "ongoing" or "past" for one exhibition, from its dates in Asia/Dhaka time; an explicit status wins. */
+function exhibition_status(array $x, ?DateTimeImmutable $now = null): string
+{
+    $set = (string) ($x['status'] ?? 'auto');
+    if (in_array($set, ['upcoming', 'ongoing', 'past'], true)) {
+        return $set;
+    }
+    $tz    = new DateTimeZone('Asia/Dhaka');
+    $today = ($now ?? new DateTimeImmutable('now', $tz))->setTimezone($tz)->format('Y-m-d');
+    $start = (string) ($x['start'] ?? '');
+    $end   = (string) ($x['end'] ?? '');
+    if ($start !== '' && $today < $start) {
+        return 'upcoming';
+    }
+    if ($end !== '' && $today > $end) {
+        return 'past';
+    }
+    return $start === '' && $end === '' ? 'upcoming' : 'ongoing';
+}
+
+/**
+ * Published exhibitions with a title, grouped: ongoing (ending soonest first), upcoming (opening soonest first),
+ * past (most recent first; only when "show_past" is on). Empty groups are left out.
+ * @return array<string, list<array<string,mixed>>>
+ */
+function exhibitions_grouped(array $doc, ?DateTimeImmutable $now = null): array
+{
+    $groups = ['ongoing' => [], 'upcoming' => [], 'past' => []];
+    foreach (real_items($doc['items'] ?? []) as $x) {
+        if (($x['visible'] ?? false) !== true || trim((string) ($x['title'] ?? '')) === '') {
+            continue;
+        }
+        $groups[exhibition_status($x, $now)][] = $x;
+    }
+    usort($groups['ongoing'], static fn (array $a, array $b): int => strcmp((string) (($a['end'] ?? '') ?: '9999'), (string) (($b['end'] ?? '') ?: '9999')));
+    usort($groups['upcoming'], static fn (array $a, array $b): int => strcmp((string) (($a['start'] ?? '') ?: '9999'), (string) (($b['start'] ?? '') ?: '9999')));
+    usort($groups['past'], static fn (array $a, array $b): int => strcmp((string) ($b['end'] ?? ''), (string) ($a['end'] ?? '')));
+    if (($doc['show_past'] ?? true) === false) {
+        $groups['past'] = [];
+    }
+    return array_filter($groups);
+}
+
+/** "14 March – 2 May 2027", "From 14 March 2027", "Until 2 May 2027" or "". */
+function exhibition_dates(array $x): string
+{
+    $d = static function (string $s): ?DateTimeImmutable {
+        $t = DateTimeImmutable::createFromFormat('!Y-m-d', $s, new DateTimeZone('Asia/Dhaka'));
+        return $t ?: null;
+    };
+    $a = $d((string) ($x['start'] ?? ''));
+    $b = $d((string) ($x['end'] ?? ''));
+    if ($a && $b) {
+        $sameYear = $a->format('Y') === $b->format('Y');
+        return $a->format($sameYear ? 'j F' : 'j F Y') . ' – ' . $b->format('j F Y');
+    }
+    if ($a) {
+        return 'From ' . $a->format('j F Y');
+    }
+    return $b ? 'Until ' . $b->format('j F Y') : '';
 }

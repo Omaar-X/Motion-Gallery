@@ -28,7 +28,7 @@ $title  = (string) ($c['title'] ?? '');
       <p class="showcase-item__desc" data-reveal><?= e($c['description']) ?></p>
     <?php endif; ?>
     <a class="btn btn--ghost showcase-item__btn" href="<?= e($href) ?>" data-magnetic data-curtain-title="<?= e($title) ?>" data-reveal>
-      <span class="btn__label"><?= e($button) ?></span><?= icon('arrow-right', 'icon btn__icon') ?>
+      <span class="btn__label"><?= e($button) ?></span>
     </a>
   </div>
 </li>

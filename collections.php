@@ -33,7 +33,7 @@ component('page-head', [
     'eyebrow' => $pg['eyebrow'] ?? '(03) Collections',
     'lines'   => $pg['title_lines'] ?? ['*Collections*'],
     'intro'   => $pg['intro'] ?? '',
-    'meta'    => [pad(count($all)) . ' series', Catalog::countLabel(count(Catalog::images())) . ' in total'],
+    'meta'    => array_values(array_filter([$all !== [] ? pad(count($all)) . ' series' : '', Catalog::countLabel(count(Catalog::images())) . ' in total'])),
 ]);
 ?>
   <section class="showcase" aria-label="All collections">
@@ -55,10 +55,15 @@ component('page-head', [
         <?php component('showcase-item', ['collection' => $c, 'index' => $i, 'button' => (string) ($pg['button'] ?? 'Explore Collection'), 'search' => $find ? $hay[$i] : null, 'hidden' => !$fit($i)]); ?>
       <?php endforeach; ?>
     </ol>
-    <?php if ($all === []): ?>
-      <p class="container showcase__empty">No collections have been added yet.</p>
-    <?php endif; ?>
   </section>
+<?php
+// Published exhibitions (Phase 07) appear here as well as on the homepage.
+component('exhibitions');
+// No series yet: lead into the collection by kind instead of an empty list — real photographs, real counts only.
+if ($all === []) {
+    component('kinds');
+}
+?>
 <?php
 $end = (array) ($pg['closing'] ?? []) + [
     'eyebrow'   => 'Every frame',

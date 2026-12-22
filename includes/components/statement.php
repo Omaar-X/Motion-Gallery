@@ -17,7 +17,7 @@ $animate = ($s['animate'] ?? true) !== false;
       <?php endif; ?>
       <?php if (!empty($s['cta']['label'])): ?>
         <a class="link-arrow" href="<?= e(safe_href($s['cta']['href'] ?? '/#about')) ?>" data-reveal>
-          <span><?= e($s['cta']['label']) ?></span><?= icon('arrow-right', 'icon') ?>
+          <span><?= e($s['cta']['label']) ?></span>
         </a>
       <?php endif; ?>
     </div>

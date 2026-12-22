@@ -40,8 +40,8 @@ $config = [
     // 'preload' lists the files needed for the first paint (hero + body + first headings).
     'fonts' => [
         'preload' => [
-            'PlayfairDisplay-latin-wght-normal.woff2',
-            'Inter-latin-wght-normal.woff2',
+            'CormorantGaramond-latin-wght-normal.woff2',
+            'DMSans-latin-wght-normal.woff2',
         ],
     ],
 

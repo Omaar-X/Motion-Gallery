@@ -16,6 +16,7 @@ import { initHero } from './modules/hero.js';
 import { initSearch, initListFilter } from './modules/search.js';
 import { initScrollMemory, restoreScroll, scrollToHash } from './core/scroll.js';
 import { settings } from './core/settings.js';
+import { initAhReveals } from './core/reveal.js';
 
 const root = document.documentElement;
 const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -87,6 +88,7 @@ async function boot() {
   loadViewer();
   openSharedImage();
   const hero = initHero({ reduced });
+  initAhReveals({ reduced, enabled: settings.reveals !== false });
 
   document.querySelectorAll('[data-to-top]').forEach((button) => {
     button.addEventListener('click', (event) => {
@@ -110,7 +112,7 @@ async function boot() {
   const [motion, collections, cursor, preloader, transitions, gallery] = await Promise.all([
     import('./modules/motion.js'),
     import('./modules/collections.js'),
-    import('./modules/cursor.js'),
+    settings.cursor ? import('./modules/cursor.js') : null,          // off by default: the native cursor
     import('./modules/preloader.js'),
     import('./modules/transitions.js'),
     import('./modules/gallery.js'),

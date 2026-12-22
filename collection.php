@@ -85,7 +85,7 @@ component('page-head', [
       <span class="pager__title"><?= e($prev['title']) ?></span>
     </a>
     <a class="pager__all" href="<?= e(url('collections')) ?>" data-curtain-title="Collections" aria-label="All collections">
-      <?= icon('arrow-up-right', 'icon') ?><span>All collections</span>
+      <span>All collections</span>
     </a>
     <a class="pager__link pager__link--next" href="<?= e(url('collections/' . $next['slug'])) ?>" data-curtain-title="<?= e($next['title']) ?>" data-cursor="Next">
       <span class="eyebrow">Next</span>

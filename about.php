@@ -40,9 +40,9 @@ component('page-head', [
 foreach (page_sections($a['sections'] ?? [], ABOUT_SECTIONS) as $section):
     switch ($section):
         case 'introduction': ?>
-  <?php if ($intro !== []): $img = (array) ($intro['image'] ?? []); ?>
+  <?php if ($intro !== []): $img = (array) ($intro['image'] ?? []); $hasImg = usable_image($img['image'] ?? '') !== null; ?>
   <section class="about-intro section" aria-labelledby="about-intro-title">
-    <div class="container about-intro__grid">
+    <div class="container about-intro__grid<?= $hasImg ? '' : ' about-intro__grid--solo' ?>">
       <div class="about-intro__text">
         <p class="eyebrow" data-reveal><?= e(numbered($intro['label'] ?? '')) ?></p>
         <h2 class="display-md" id="about-intro-title" data-split="words"><?= rich($intro['heading'] ?? '') ?></h2>
@@ -50,6 +50,7 @@ foreach (page_sections($a['sections'] ?? [], ABOUT_SECTIONS) as $section):
           <p class="about-intro__p" data-reveal><?= e($p) ?></p>
         <?php endforeach; ?>
       </div>
+      <?php if ($hasImg): /* no picture: the text stands alone, never a placeholder */ ?>
       <figure class="about-intro__figure">
         <div class="about-intro__frame" data-reveal="mask">
           <div class="about-intro__parallax" data-parallax="9">
@@ -58,6 +59,7 @@ foreach (page_sections($a['sections'] ?? [], ABOUT_SECTIONS) as $section):
         </div>
         <?php if (!empty($img['caption'])): ?><figcaption class="figcap" data-reveal><?= e($img['caption']) ?></figcaption><?php endif; ?>
       </figure>
+      <?php endif; ?>
     </div>
   </section>
   <?php endif; ?>
@@ -65,11 +67,13 @@ foreach (page_sections($a['sections'] ?? [], ABOUT_SECTIONS) as $section):
         case 'band': ?>
   <?php if (trim((string) ($band['statement'] ?? '')) !== '' || usable_image($band['image'] ?? '') !== null): ?>
   <section class="about-band" aria-label="<?= e(plain($band['statement'] ?? 'Statement')) ?>">
+    <?php if (usable_image($band['image'] ?? '') !== null): ?>
     <div class="about-band__media" data-reveal="mask">
       <div class="about-band__parallax" data-parallax="10">
         <?= media($band, ['fill' => true, 'alt' => (string) ($band['caption'] ?? ''), 'label' => 'Full width']) ?>
       </div>
     </div>
+    <?php endif; ?>
     <div class="about-band__shade" aria-hidden="true"></div>
     <div class="container about-band__inner">
       <p class="about-band__statement display-md" data-split="words"><?= rich($band['statement'] ?? '') ?></p>
@@ -85,8 +89,9 @@ foreach (page_sections($a['sections'] ?? [], ABOUT_SECTIONS) as $section):
         <h2 class="display-md" id="about-story-title" data-split="words"><?= rich($story['heading'] ?? '') ?></h2>
       </header>
       <ol class="about-story__list">
-        <?php foreach ($rows as $i => $s): $img = (array) ($s['image'] ?? []); ?>
-          <li class="story-row<?= $i % 2 ? ' story-row--flip' : '' ?>">
+        <?php foreach ($rows as $i => $s): $img = (array) ($s['image'] ?? []); $hasImg = usable_image($img['image'] ?? '') !== null; ?>
+          <li class="story-row<?= $i % 2 ? ' story-row--flip' : '' ?><?= $hasImg ? '' : ' story-row--text' ?>">
+            <?php if ($hasImg): ?>
             <div class="story-row__media">
               <div class="story-row__frame" data-reveal="mask">
                 <div class="story-row__parallax" data-parallax="<?= $i % 2 ? '-7' : '7' ?>">
@@ -95,6 +100,7 @@ foreach (page_sections($a['sections'] ?? [], ABOUT_SECTIONS) as $section):
               </div>
               <?php if (!empty($img['caption'])): ?><p class="figcap" data-reveal><?= e($img['caption']) ?></p><?php endif; ?>
             </div>
+            <?php endif; ?>
             <div class="story-row__text">
               <p class="story-row__num" data-num aria-hidden="true"><?= e(pad($i + 1)) ?></p>
               <h3 class="story-row__title" data-split="words"><?= e($s['title'] ?? '') ?></h3>

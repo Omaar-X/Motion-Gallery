@@ -1,8 +1,7 @@
 {
     "eyebrow": "",
     "title_lines": [
-        "Art is not",
-        "just seen.",
+        "Art is not just seen.",
         "*It is felt.*"
     ],
     "lede": "Paintings, works on paper and sculpture, photographed where they hang.",
@@ -14,7 +13,7 @@
         "label": "",
         "href": ""
     },
-    "autoplay_ms": 6500,
+    "autoplay_ms": 6000,
     "slides": [
         {
             "title": "The main hall",
@@ -24,6 +23,31 @@
             "focus": "62% 50%",
             "href": "/gallery",
             "alt": "The main hall of the gallery: framed paintings on both walls and a large figurative canvas on the right",
+            "tone": "mono",
+            "shape": "horizon",
+            "zoom": true
+        },
+        {
+            "title": "The long gallery",
+            "place": "",
+            "year": "",
+            "image": "uploads/media/pic-5-018e01c5db-large.webp",
+            "focus": "55% 50%",
+            "href": "/image/ah-02",
+            "alt": "A long run of framed paintings under track lights, with works on paper resting along the far wall.",
+            "zoom": true,
+            "tone": "mono",
+            "shape": "horizon"
+        },
+        {
+            "title": "The watercolour corridor",
+            "place": "",
+            "year": "",
+            "image": "uploads/media/pic-9-36d68be3dc-large.webp",
+            "focus": "55% 50%",
+            "href": "/image/ah-07",
+            "alt": "A corridor of watercolours and mixed works leading back towards the main hall.",
+            "zoom": true,
             "tone": "mono",
             "shape": "horizon"
         }

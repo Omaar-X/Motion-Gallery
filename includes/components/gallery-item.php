@@ -41,7 +41,7 @@ $colUrl = !empty($collection_link) && ($item['collection'] ?? '') !== '' ? url('
         <?php if ($titles && $meta !== ''): ?><span class="gallery-item__meta"><?= e($meta) ?></span><?php endif; ?>
         <?php if ($colUrl !== ''): ?>
           <a class="gallery-item__collection" href="<?= e($colUrl) ?>" data-curtain-title="<?= e($item['collection_title'] ?? '') ?>"
-             aria-label="<?= e('View collection: ' . ($item['collection_title'] ?? '')) ?>"><span><?= e($item['collection_title'] ?? '') ?></span><?= icon('arrow-up-right') ?></a>
+             aria-label="<?= e('View collection: ' . ($item['collection_title'] ?? '')) ?>"><span><?= e($item['collection_title'] ?? '') ?></span></a>
         <?php endif; ?>
       </figcaption>
     <?php endif; ?>

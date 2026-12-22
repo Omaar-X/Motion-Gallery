@@ -44,7 +44,6 @@ component('page-head', [
               <a class="channel__link" href="<?= e($ch['href']) ?>"<?= $external ? ' target="_blank" rel="noopener noreferrer"' : '' ?> data-cursor="<?= $external ? 'Open' : 'Write' ?>">
                 <span class="channel__label"><?= e($ch['label']) ?></span>
                 <span class="channel__value"><?= e($ch['value']) ?></span>
-                <span class="channel__arrow" aria-hidden="true"><?= icon('arrow-up-right', 'icon') ?></span>
               </a>
             </li>
           <?php endforeach; ?>
@@ -60,7 +59,7 @@ component('page-head', [
         <?php endif; ?>
         <?php if ($info['maps'] !== ''): ?>
           <a class="link-arrow" href="<?= e($info['maps']) ?>" target="_blank" rel="noopener noreferrer" data-reveal data-channel="maps">
-            <span><?= e($c['maps_label'] ?? 'Open in Google Maps') ?></span><?= icon('arrow-up-right', 'icon') ?>
+            <span><?= e($c['maps_label'] ?? 'Open in Google Maps') ?></span>
           </a>
         <?php endif; ?>
         <?php if ($info['hours'] !== ''): ?>
@@ -71,7 +70,8 @@ component('page-head', [
       <?php endif; ?>
 
       <?php if ($info['channels'] === [] && $info['address'] === '' && $info['name'] === '' && $info['hours'] === ''): ?>
-        <p class="contact__empty" data-reveal>Contact details will appear here soon.</p>
+        <?php /* Nothing confirmed yet: no "coming soon" text and no invented details, only the way back into the collection. */ ?>
+        <p class="contact__empty ah-reveal"><a class="ah-btn" href="<?= e(url('gallery')) ?>"><span class="ah-btn__label">View the collection</span></a></p>
       <?php endif; ?>
     </div>
     <?php if (!empty($c['note'])): ?>

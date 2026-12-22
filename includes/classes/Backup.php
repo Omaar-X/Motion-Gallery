@@ -16,7 +16,7 @@ defined('MG_ROOT') or exit;
 final class Backup
 {
     /** Content files that may be in a backup. Anything else is refused. */
-    private const DOCS     = ['site', 'navigation', 'hero', 'home', 'frames', 'about', 'contact', 'collections', 'gallery', 'appearance', 'motion', 'branding', 'footer'];
+    private const DOCS     = ['site', 'navigation', 'hero', 'home', 'frames', 'about', 'contact', 'collections', 'gallery', 'appearance', 'motion', 'branding', 'footer', 'artists', 'exhibitions'];
     private const REQUIRED = ['site', 'gallery', 'collections'];
     private const NAME     = '/^motion-gallery-\d{8}-\d{6}-[0-9a-f]{4}-(full|content)(-recovery|-uploaded)?\.zip$/';
     private const IMAGE    = '[A-Za-z0-9][A-Za-z0-9._-]*\.(?:jpe?g|png|webp|avif)';

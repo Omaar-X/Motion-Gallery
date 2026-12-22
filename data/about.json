@@ -20,19 +20,23 @@
             "The site is laid out the way a good exhibition is hung: with pacing, with pauses, and with nothing competing for your attention."
         ],
         "image": {
-            "tone": "dusk",
+            "tone": "mono",
             "shape": "horizon",
             "ratio": "4/5",
-            "image": "",
-            "caption": "Image placeholder — gallery interior"
+            "image": "uploads/media/pic4-4452a8bf50-large.webp",
+            "focus": "40% 60%",
+            "caption": "Sculpture in the window",
+            "alt": "A sculpture of weathered wood, set in a window niche between two walls of framed works."
         }
     },
     "band": {
-        "tone": "ember",
+        "tone": "mono",
         "shape": "arch",
-        "image": "",
-        "caption": "Full-width image placeholder",
-        "statement": "Show the work, then *step aside.*"
+        "image": "uploads/media/pic-9-36d68be3dc-large.webp",
+        "caption": "The watercolour corridor",
+        "statement": "Show the work, then *step aside.*",
+        "focus": "50% 60%",
+        "alt": "A corridor of watercolours and mixed works leading back towards the main hall."
     },
     "story": {
         "heading": "How the work is *shown*",
@@ -42,11 +46,13 @@
                 "title": "In its room",
                 "text": "Works are shown as installation photographs, so their scale and their neighbours stay part of the picture.",
                 "image": {
-                    "tone": "ocean",
-                    "shape": "orb",
+                    "tone": "mono",
+                    "shape": "horizon",
                     "ratio": "3/2",
-                    "image": "",
-                    "caption": "Image placeholder"
+                    "image": "uploads/media/pic-10-bcd884448e-large.webp",
+                    "focus": "60% 50%",
+                    "caption": "The main hall",
+                    "alt": "Framed paintings and works on paper line both walls of the main hall; a large figurative canvas holds the right-hand wall."
                 }
             },
             {
@@ -54,11 +60,13 @@
                 "title": "Chosen with restraint",
                 "text": "Fewer works, shown larger. A picture earns its place by holding the eye on its own and beside the others.",
                 "image": {
-                    "tone": "forest",
-                    "shape": "diagonal",
-                    "ratio": "4/5",
-                    "image": "",
-                    "caption": "Image placeholder"
+                    "tone": "mono",
+                    "shape": "horizon",
+                    "ratio": "3/2",
+                    "image": "uploads/media/art-1-0d0e90c8c9-large.webp",
+                    "focus": "40% 55%",
+                    "caption": "The painting wall",
+                    "alt": "A dense hang of paintings in white and dark frames: figures, horses and portraits in yellow, green and blue."
                 }
             },
             {
@@ -66,11 +74,13 @@
                 "title": "Seen full screen",
                 "text": "Every image opens full screen with its title and a short note, and nothing else laid over it.",
                 "image": {
-                    "tone": "rose",
-                    "shape": "stripes",
+                    "tone": "mono",
+                    "shape": "horizon",
                     "ratio": "3/2",
-                    "image": "",
-                    "caption": "Image placeholder"
+                    "image": "uploads/media/art-2-c4a2f4e3e9-large.webp",
+                    "focus": "40% 50%",
+                    "caption": "Exhibition view",
+                    "alt": "The exhibition space in one wide view: painting walls on the left, works on paper on the right."
                 }
             }
         ]

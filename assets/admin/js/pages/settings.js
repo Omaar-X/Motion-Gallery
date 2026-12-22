@@ -71,9 +71,9 @@ function branding(root, start) {
   const box = h('div.grid2');
   const card = h('section.card', h('div.card__head', h('h2', 'How it looks')), h('div.card__body', box));
   const logo = (v, path, w) => {
-    const el = h('div.image-field__box.has-image', { style: { justifyItems: 'start', padding: '0 20px', maxWidth: '100%', aspectRatio: 'auto', height: '130px', background: '#f7ede3' } });
+    const el = h('div.image-field__box.has-image', { style: { justifyItems: 'start', padding: '0 20px', maxWidth: '100%', aspectRatio: 'auto', height: '130px', background: '#f8f5ef' } });
     if (path) el.append(h('img', { src: src(path), alt: '', style: { width: `${w}px`, height: 'auto', maxHeight: '110px', objectFit: 'contain' } }));
-    else el.append(h('span', { style: { font: '400 17px/1.2 "Playfair Display", serif', letterSpacing: '.02em', color: '#24201c', textTransform: 'uppercase' } }, (v['site:wordmark'] || []).join(' ')));
+    else el.append(h('span', { style: { font: '400 17px/1.2 "Playfair Display", serif', letterSpacing: '.02em', color: '#191816', textTransform: 'uppercase' } }, (v['site:wordmark'] || []).join(' ')));
     return el;
   };
   const view = (title, el) => h('div.stack', { style: { gap: '8px' } }, h('p.small.muted', title), el);

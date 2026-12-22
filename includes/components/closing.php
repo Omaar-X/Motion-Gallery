@@ -14,7 +14,7 @@ $secondary = is_array($secondary ?? null) ? $secondary : null;
     <div class="closing__actions" data-reveal>
       <?php if (!empty($primary['label'])): ?>
         <a class="btn btn--primary btn--lg" href="<?= e(safe_href($primary['href'] ?? '/')) ?>" data-magnetic data-curtain-title="<?= e($primary['label']) ?>">
-          <span class="btn__label"><?= e($primary['label']) ?></span><?= icon('arrow-right', 'icon btn__icon') ?>
+          <span class="btn__label"><?= e($primary['label']) ?></span>
         </a>
       <?php endif; ?>
       <?php if (!empty($secondary['label'])): ?>

@@ -79,3 +79,9 @@ php -c dev/php.ini tests/admin.php
 ```
 `viewer.php` (port 8096) and `admin.php` (port 8097) make their own temporary copy of the site with generated images and a random test account, and delete it afterwards. They never touch `data/`, `uploads/` or the real private folder. `admin.php` walks through all 18 admin workflows (setup, login, upload, versions, collections, publish, viewer, replace, reorder, hero, branding, contact, drafts, backup + restore, restart, access control).
 `run.php` and `smoke.php` read the live `data/` files: after the owner changes content in the panel, counts they print change with it.
+
+## Design and content notes
+
+* Fonts are self-hosted: Cormorant Garamond (logo, headings) and DM Sans (text). Playfair Display and Inter remain as optional choices in the admin panel.
+* `data/artists.json` and `data/exhibitions.json` are optional. Their sections stay hidden until real entries are published.
+* Entries marked `"demo": true` are visible in the admin panel and preview only.

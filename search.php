@@ -135,7 +135,7 @@ component('page-head', [
               <li><a class="search-pages__link" href="<?= e($p['url']) ?>" data-curtain-title="<?= e($p['title']) ?>">
                 <span class="search-pages__title"><?= e($p['title']) ?></span>
                 <?php if ($p['text'] !== ''): ?><span class="search-pages__text"><?= e(Text::cut($p['text'], 140)) ?></span><?php endif; ?>
-                <?= icon('arrow-right') ?></a></li>
+                </a></li>
             <?php endforeach; ?>
           </ul>
         </div>

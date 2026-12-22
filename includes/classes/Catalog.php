@@ -52,9 +52,37 @@ final class Catalog
         return $v === '' || $v === 'published' || $v === 'public';
     }
 
+    /**
+     * Demonstration content ("demo": true, delivered with the site) that still has no real picture. It stays in the files
+     * and the admin panel, and shows in the owner's preview (and on a local copy with samples switched on), never on the
+     * public website. The flag alone decides, never the name: a real photograph given to such an entry makes it genuine.
+     * @param array<string,mixed> $entry
+     */
+    public static function isDemo(array $entry): bool
+    {
+        if (empty($entry['demo'])) {
+            return false;
+        }
+        foreach (['image', 'large', 'medium'] as $k) {
+            if (is_string($entry[$k] ?? null) && $entry[$k] !== '' && usable_image($entry[$k]) !== null) {
+                return false;
+            }
+        }
+        return true;
+    }
+
+    /** Demonstration content is visible here: owner preview, or a local copy that shows samples. */
+    private static function demoShown(): bool
+    {
+        return Preview::active() || samples_visible();
+    }
+
     /** Published, or a draft that the signed-in owner is previewing. @param array<string,mixed> $entry */
     private static function shown(array $entry): bool
     {
+        if (self::isDemo($entry) && !self::demoShown()) {
+            return false;
+        }
         return self::isPublished($entry) || (($entry['visibility'] ?? '') === 'draft' && Preview::active());
     }
 
@@ -87,7 +115,9 @@ final class Catalog
                 continue;
             }
             if (!self::shown($item)) {
-                $private[$slug] = true;
+                if (!self::isDemo($item)) {
+                    $private[$slug] = true;      // unpublished: its images are private too (a demo collection is merely not listed)
+                }
                 continue;
             }
             $collections[$slug] = $item + ['slug' => $slug];

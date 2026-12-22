@@ -1,80 +1,92 @@
 {
-  "_note": "Sample content. 'image' is the cover (path relative to the site root: uploads/... or assets/img/...). Leave empty to use the first image of the collection, or the CSS placeholder. The image count is computed from gallery.json (items whose 'collection' equals this slug).",
-  "page": {
-    "seo": { "title": "Collections", "description": "Six bodies of work — series of photographs about place, season and feeling." },
-    "eyebrow": "(03) Collections",
-    "title_lines": ["Bodies of", "*work.*"],
-    "intro": "Each collection is a slow study of a place, a season or a feeling — shown whole, in the order it was meant to be read.",
-    "button": "Explore Collection"
-  },
-  "heading": "Selected *collections*",
-  "intro": "Six bodies of work, each a slow study of a place, a season or a feeling.",
-  "items": [
-    {
-      "slug": "midnight-transit",
-      "title": "Midnight Transit",
-      "category": "Street · Night",
-      "year": "2025",
-      "tone": "dusk",
-      "shape": "horizon",
-      "ratio": "4/5",
-      "image": "",
-      "description": "The city after the last bus — neon, steam and the people who keep it moving."
+    "_note": "Sample content. 'image' is the cover (path relative to the site root: uploads/... or assets/img/...). Leave empty to use the first image of the collection, or the CSS placeholder. The image count is computed from gallery.json (items whose 'collection' equals this slug).",
+    "page": {
+        "seo": {
+            "title": "Collections",
+            "description": "Six bodies of work — series of photographs about place, season and feeling."
+        },
+        "eyebrow": "(03) Collections",
+        "title_lines": [
+            "Bodies of",
+            "*work.*"
+        ],
+        "intro": "Each collection is a slow study of a place, a season or a feeling — shown whole, in the order it was meant to be read.",
+        "button": "Explore Collection"
     },
-    {
-      "slug": "salt-and-silence",
-      "title": "Salt & Silence",
-      "category": "Landscape · Coast",
-      "year": "2024",
-      "tone": "ocean",
-      "shape": "orb",
-      "ratio": "3/4",
-      "image": "",
-      "description": "Tide lines, fog and the long exposure of a coastline learning to breathe."
-    },
-    {
-      "slug": "monsoon-hours",
-      "title": "Monsoon Hours",
-      "category": "Documentary",
-      "year": "2025",
-      "tone": "forest",
-      "shape": "diagonal",
-      "ratio": "4/5",
-      "image": "",
-      "description": "Green light, heavy air and the rituals that begin when the sky opens."
-    },
-    {
-      "slug": "quiet-architecture",
-      "title": "Quiet Architecture",
-      "category": "Architecture",
-      "year": "2023",
-      "tone": "ember",
-      "shape": "arch",
-      "ratio": "3/4",
-      "image": "",
-      "description": "Concrete, shadow and geometry — buildings photographed as if they were listening."
-    },
-    {
-      "slug": "velvet-studio",
-      "title": "Velvet Studio",
-      "category": "Portrait · Studio",
-      "year": "2024",
-      "tone": "rose",
-      "shape": "stripes",
-      "ratio": "4/5",
-      "image": "",
-      "description": "Portraits built from a single lamp, a long afternoon and unhurried conversation."
-    },
-    {
-      "slug": "golden-delta",
-      "title": "Golden Delta",
-      "category": "Landscape · Aerial",
-      "year": "2022",
-      "tone": "gold",
-      "shape": "horizon",
-      "ratio": "3/4",
-      "image": "",
-      "description": "Rivers braiding through farmland, seen from just high enough to forget the map."
-    }
-  ]
+    "heading": "Selected *collections*",
+    "intro": "Six bodies of work, each a slow study of a place, a season or a feeling.",
+    "items": [
+        {
+            "slug": "midnight-transit",
+            "title": "Midnight Transit",
+            "category": "Street · Night",
+            "year": "2025",
+            "tone": "dusk",
+            "shape": "horizon",
+            "ratio": "4/5",
+            "image": "",
+            "description": "The city after the last bus — neon, steam and the people who keep it moving.",
+            "demo": true
+        },
+        {
+            "slug": "salt-and-silence",
+            "title": "Salt & Silence",
+            "category": "Landscape · Coast",
+            "year": "2024",
+            "tone": "ocean",
+            "shape": "orb",
+            "ratio": "3/4",
+            "image": "",
+            "description": "Tide lines, fog and the long exposure of a coastline learning to breathe.",
+            "demo": true
+        },
+        {
+            "slug": "monsoon-hours",
+            "title": "Monsoon Hours",
+            "category": "Documentary",
+            "year": "2025",
+            "tone": "forest",
+            "shape": "diagonal",
+            "ratio": "4/5",
+            "image": "",
+            "description": "Green light, heavy air and the rituals that begin when the sky opens.",
+            "demo": true
+        },
+        {
+            "slug": "quiet-architecture",
+            "title": "Quiet Architecture",
+            "category": "Architecture",
+            "year": "2023",
+            "tone": "ember",
+            "shape": "arch",
+            "ratio": "3/4",
+            "image": "",
+            "description": "Concrete, shadow and geometry — buildings photographed as if they were listening.",
+            "demo": true
+        },
+        {
+            "slug": "velvet-studio",
+            "title": "Velvet Studio",
+            "category": "Portrait · Studio",
+            "year": "2024",
+            "tone": "rose",
+            "shape": "stripes",
+            "ratio": "4/5",
+            "image": "",
+            "description": "Portraits built from a single lamp, a long afternoon and unhurried conversation.",
+            "demo": true
+        },
+        {
+            "slug": "golden-delta",
+            "title": "Golden Delta",
+            "category": "Landscape · Aerial",
+            "year": "2022",
+            "tone": "gold",
+            "shape": "horizon",
+            "ratio": "3/4",
+            "image": "",
+            "description": "Rivers braiding through farmland, seen from just high enough to forget the map.",
+            "demo": true
+        }
+    ]
 }
