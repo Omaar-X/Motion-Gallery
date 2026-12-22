@@ -1,0 +1,39 @@
+{
+    "_note": "sha256 of the content files shipped in earlier versions. seed.php replaces a file on the volume only while it still equals one of these (untouched sample), never after an edit in Admin.",
+    "files": {
+        "about.json": [
+            "790eab945bf8fd13e69c8efbc02eec778e38ce98290af0aa249a0610046e1843",
+            "e5f98dcae2ac070b624625295b24389ed405f622e0e19a348c73551771875a04"
+        ],
+        "collections.json": [
+            "06b9c2c00a104125d6405e9bb7866af0ccc487b82d39232d2810dc824956e9c5"
+        ],
+        "contact.json": [
+            "4a2657465f871328ac128c8c460f7667d2ee700c413ebeceb4d085c24792d9fb",
+            "2a68c886b806743181dec410a3e50073893480bdff3176e5518c96586d8f2035"
+        ],
+        "frames.json": [
+            "c7d1881622088946114edabb711ede00ee7e9fe56736e2ce4b18677abd698492"
+        ],
+        "gallery.json": [
+            "f305b325465987d934fc27cfac7ac6b517a712a04bd42a4cb19538a0b19a31b4",
+            "09b083d60b7e72fd7b1c17f484ffcb9020e643ba7655b73ad557fb7b32ab0912"
+        ],
+        "hero.json": [
+            "af719e0081659eb44046c03537bd49be27a35333f770181f79951be48edaccb6",
+            "1d6dce382aa2072793ddda64b0f4fdb2254d2060cee3de81ecfa1b9a85545b79"
+        ],
+        "home.json": [
+            "8f3cecda9bea7274e974eb89387626f8009910a31c8e79f7eb1a5eba5db439d2",
+            "e8644987eeca9646da9ec04def6b7142ce95ede110b0878e12746cc03065ad51"
+        ],
+        "navigation.json": [
+            "413aafddaa453e14925508e5def94e27c24cd5d313577a66ee14eee32a02b82b",
+            "4c8cb4470431e4ecf4b1bb2067a7a86a8535500842e78b8331c2856ee9d4e5ba"
+        ],
+        "site.json": [
+            "e883c10b95f7ebbaac3b35f95d088c09ff16507b43f53daada72341a74bf571b",
+            "9582cb604059cc1cdfbca68a0058c8e5109a1583673e5416bff325a0fbdc94ab"
+        ]
+    }
+}
