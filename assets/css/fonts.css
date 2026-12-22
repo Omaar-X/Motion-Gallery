@@ -1,0 +1,66 @@
+/* ==========================================================================
+   MOTION GALLERY — self-hosted fonts (SIL Open Font License, see assets/fonts/LICENSE-*.txt)
+
+   Variable fonts, latin subset only:
+     Bodoni Moda        wght 400–900 · opsz 6–96   roman            → logo, hero titles
+     Cormorant Garamond wght 300–700               roman            → section headings
+     DM Sans            wght 100–1000              roman            → navigation, body, buttons, labels
+
+   Layout-shift protection: every web font has a metric-matched local fallback
+   ("… Fallback") so text occupies the same space before and after the swap.
+   ========================================================================== */
+
+@font-face {
+  font-family: "Bodoni Moda";
+  src: url("../fonts/BodoniModa-latin-opsz-normal.woff2") format("woff2");
+  font-weight: 400 900;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+2074, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: "Cormorant Garamond";
+  src: url("../fonts/CormorantGaramond-latin-wght-normal.woff2") format("woff2");
+  font-weight: 300 700;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+2074, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: "DM Sans";
+  src: url("../fonts/DMSans-latin-wght-normal.woff2") format("woff2");
+  font-weight: 100 1000;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+2074, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+/* ---- Metric-matched fallbacks (measured against the real fonts) ----------
+   Measured in Chromium with canvas.measureText on a pangram + brand strings
+   (size-adjust = web width / fallback width; ascent/descent = web metric / size-adjust). */
+@font-face {
+  font-family: "Bodoni Moda Fallback";
+  src: local("Times New Roman"), local("Times"), local("Liberation Serif");
+  size-adjust: 107.8%;
+  ascent-override: 104.82%;
+  descent-override: 37.11%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: "Cormorant Garamond Fallback";
+  src: local("Times New Roman"), local("Times"), local("Liberation Serif");
+  size-adjust: 91.3%;
+  ascent-override: 100.77%;
+  descent-override: 31.76%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: "DM Sans Fallback";
+  src: local("Arial"), local("Helvetica"), local("Liberation Sans");
+  size-adjust: 101.79%;
+  ascent-override: 97.26%;
+  descent-override: 30.46%;
+  line-gap-override: 0%;
+}

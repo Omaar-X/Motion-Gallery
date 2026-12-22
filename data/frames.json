@@ -1,0 +1,15 @@
+{
+  "_note": "Sample content. size: sm|md|lg|wide. align: start|center|end. ratio is CSS aspect-ratio (w/h).",
+  "heading": "Selected *frames*",
+  "intro": "Single images that stood on their own — pulled from the series, shown without a caption war.",
+  "items": [
+    { "title": "Last Tram",        "collection": "Midnight Transit",   "year": "2025", "tone": "dusk",   "shape": "horizon",  "ratio": "4/5",  "size": "lg",   "align": "start",  "image": "" },
+    { "title": "Low Tide, 6:12",   "collection": "Salt & Silence",     "year": "2024", "tone": "ocean",  "shape": "orb",      "ratio": "1/1",  "size": "md",   "align": "end",    "image": "" },
+    { "title": "Rain on Tin",      "collection": "Monsoon Hours",      "year": "2025", "tone": "forest", "shape": "diagonal", "ratio": "3/2",  "size": "wide", "align": "center", "image": "" },
+    { "title": "Stairwell",        "collection": "Quiet Architecture", "year": "2023", "tone": "ember",  "shape": "arch",     "ratio": "2/3",  "size": "sm",   "align": "start",  "image": "" },
+    { "title": "Lamp, Left",       "collection": "Velvet Studio",      "year": "2024", "tone": "rose",   "shape": "stripes",  "ratio": "4/5",  "size": "md",   "align": "end",    "image": "" },
+    { "title": "Braided River",    "collection": "Golden Delta",       "year": "2022", "tone": "gold",   "shape": "horizon",  "ratio": "16/10", "size": "lg", "align": "start",  "image": "" },
+    { "title": "Night Shift",      "collection": "Midnight Transit",   "year": "2025", "tone": "mono",   "shape": "diagonal", "ratio": "2/3",  "size": "sm",   "align": "center", "image": "" },
+    { "title": "Salt Pans",        "collection": "Salt & Silence",     "year": "2024", "tone": "ice",    "shape": "stripes",  "ratio": "1/1",  "size": "md",   "align": "end",    "image": "" }
+  ]
+}

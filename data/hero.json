@@ -1,0 +1,46 @@
+{
+  "eyebrow": "Photography · Film · Stories",
+  "title_lines": ["Light,", "in *motion.*"],
+  "lede": "A living archive of series and single frames — made slowly, shown cinematically.",
+  "primary_cta": { "label": "Explore collections", "href": "/collections" },
+  "secondary_cta": { "label": "Our story", "href": "/about" },
+  "autoplay_ms": 6500,
+  "slides": [
+    {
+      "title": "Midnight Transit",
+      "place": "Old Dhaka",
+      "year": "2025",
+      "tone": "dusk",
+      "shape": "horizon",
+      "image": "",
+      "href": "/collections/midnight-transit"
+    },
+    {
+      "title": "Salt & Silence",
+      "place": "Cox's Bazar",
+      "year": "2024",
+      "tone": "ocean",
+      "shape": "orb",
+      "image": "",
+      "href": "/collections/salt-and-silence"
+    },
+    {
+      "title": "Monsoon Hours",
+      "place": "Sylhet",
+      "year": "2025",
+      "tone": "forest",
+      "shape": "diagonal",
+      "image": "",
+      "href": "/collections/monsoon-hours"
+    },
+    {
+      "title": "Quiet Architecture",
+      "place": "Chattogram",
+      "year": "2023",
+      "tone": "ember",
+      "shape": "arch",
+      "image": "",
+      "href": "/collections/quiet-architecture"
+    }
+  ]
+}

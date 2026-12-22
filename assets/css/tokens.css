@@ -1,0 +1,124 @@
+/* ==========================================================================
+   MOTION GALLERY — design tokens
+   Single source of truth for colour, type, spacing, motion and layers.
+   ========================================================================== */
+
+:root {
+  /* ---- Colour: warm ink + bone, one amber accent --------------------- */
+  --ink-950: #070605;
+  --ink-900: #0b0a09;
+  --ink-850: #110f0d;
+  --ink-800: #181512;
+  --ink-700: #241f1a;
+  --ink-600: #363029;
+
+  --bone-50:  #faf7f1;
+  --bone-100: #f3eee4;
+  --bone-300: #cdc5b5;
+  --bone-500: #8f8778;
+  --bone-700: #5b554a;
+
+  --amber:      #d9a65a;
+  --amber-soft: #e8c489;
+  --ember:      #e2673a;
+
+  --bg-rgb: 11, 10, 9;  --shade-rgb: 7, 6, 5;  --fg-rgb: 243, 238, 228;  --accent-rgb: 217, 166, 90;      /* the same colours, for rgba() */
+
+  --bg:          var(--ink-900);
+  --bg-raised:   var(--ink-850);
+  --fg:          var(--bone-100);
+  --fg-soft:     var(--bone-300);
+  --muted:       var(--bone-500);
+  --accent:      var(--amber);
+  --line:        rgba(var(--fg-rgb), .12);
+  --line-strong: rgba(var(--fg-rgb), .26);
+  --focus:       var(--amber-soft);
+
+  /* ---- Typography ----------------------------------------------------
+     Roles (luxury editorial hierarchy):
+       logo + hero ......... Bodoni Moda (500 logo · 400 hero, amber accents)
+       section headings .... Cormorant Garamond SemiBold (600, amber accents)
+       nav · body · UI ..... DM Sans (500 nav/buttons/labels · 400 body)          */
+  --font-logo:    "Bodoni Moda", "Bodoni Moda Fallback", "Didot", "Bodoni 72", "Times New Roman", serif;
+  --font-hero:    var(--font-logo);
+  --font-heading: "Cormorant Garamond", "Cormorant Garamond Fallback", "Garamond", "Times New Roman", serif;
+  --font-body:    "DM Sans", "DM Sans Fallback", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  --font-ui:      var(--font-body);
+
+  --fw-regular: 400;
+  --fw-medium: 500;
+  --fw-semibold: 600;
+
+  /* Body / UI sizes */
+  --fs-2xs: clamp(.64rem, .62rem + .08vw, .7rem);
+  --fs-xs:  clamp(.7rem, .68rem + .1vw, .76rem);
+  --fs-sm:  clamp(.84rem, .82rem + .12vw, .92rem);
+  --fs-md:  clamp(1rem, .97rem + .14vw, 1.0625rem);
+  --fs-lg:  clamp(1.05rem, .98rem + .4vw, 1.3rem);          /* lede paragraphs (DM Sans) */
+
+  /* Serif sizes. Cormorant has a small x-height, so its scale runs ~12% larger than a neutral serif. */
+  --fs-title:  clamp(1.7rem, 1.35rem + 1.3vw, 2.5rem);      /* card / caption / quote titles */
+  --fs-title-sm: clamp(1.4rem, 1.2rem + .8vw, 1.9rem);
+
+  --fs-display-sm: clamp(2.2rem, 1.3rem + 3.2vw, 4.2rem);
+  --fs-display-md: clamp(2.7rem, 1.3rem + 4.8vw, 5.9rem);
+  --fs-display-lg: clamp(3rem, 1.2rem + 6.4vw, 8rem);
+  --fs-hero:       clamp(3.5rem, 1rem + 9.2vw, 11rem);       /* Bodoni Moda hero */
+  --fs-page:       clamp(3.1rem, 1rem + 8.2vw, 10rem);       /* Bodoni Moda inner-page titles */
+
+  /* Line heights */
+  --lh-hero:    1;
+  --lh-heading: 1.04;
+  --lh-title:   1.12;
+  --lh-body:    1.72;
+
+  /* Tracking */
+  --tracking-logo:    .34em;
+  --tracking-hero:    -.028em;
+  --tracking-heading: -.012em;
+  --tracking-nav:     .17em;
+  --tracking-label:   .2em;
+  --tracking-caps:    .24em;
+
+  /* ---- Spacing (8-pt-ish scale) -------------------------------------- */
+  --space-1: .25rem;
+  --space-2: .5rem;
+  --space-3: .75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+  --space-7: 3rem;
+  --space-8: 4.5rem;
+  --space-9: 7rem;
+  --space-10: clamp(5rem, 4rem + 7vw, 11rem);
+
+  --gutter:    clamp(1.25rem, .6rem + 3.4vw, 3.75rem);
+  --container: 1560px;
+  --header-h:  clamp(68px, 5vw + 38px, 92px);
+
+  /* ---- Shape ---------------------------------------------------------- */
+  --radius-xs: 2px;
+  --radius-sm: 4px;
+  --radius-md: 10px;
+  --radius-pill: 999px;
+
+  /* ---- Motion --------------------------------------------------------- */
+  --ease-out:    cubic-bezier(.16, 1, .3, 1);
+  --ease-in-out: cubic-bezier(.76, 0, .24, 1);
+  --ease-soft:   cubic-bezier(.4, 0, .2, 1);
+  --dur-1: .25s;
+  --dur-2: .6s;
+  --dur-3: 1.1s;
+
+  /* ---- Layers --------------------------------------------------------- */
+  --z-base: 1;
+  --z-content: 5;
+  --z-header: 50;
+  --z-menu: 45;
+  --z-curtain: 95;
+  --z-cursor: 90;
+  --z-grain: 80;
+  --z-viewer: 85;
+  --z-preloader: 100;
+}
+

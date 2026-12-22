@@ -1,0 +1,42 @@
+{
+    "_note": "Edit this in the admin panel (Contact Page, Logo & Branding). Values listed under \"samples\" are the delivered examples: they are hidden on the live website until they are replaced or confirmed.",
+    "name": "Motion Gallery",
+    "wordmark": [
+        "MOTION",
+        "GALLERY"
+    ],
+    "tagline": "Light, in motion.",
+    "description": "Motion Gallery is a cinematic photography portfolio — series, stories and single frames about light, movement and the quiet moments in between.",
+    "language": "en",
+    "locale": "en_US",
+    "email": "hello@motiongallery.example",
+    "phone": "",
+    "whatsapp": "",
+    "facebook": "",
+    "instagram": "https://www.instagram.com/",
+    "address": "Dhaka, Bangladesh",
+    "maps_url": "",
+    "location": "Dhaka, Bangladesh",
+    "theme_color": "#0b0a09",
+    "og_image": "",
+    "social": [
+        {
+            "label": "Instagram",
+            "url": "https://www.instagram.com/"
+        },
+        {
+            "label": "Behance",
+            "url": "https://www.behance.net/"
+        },
+        {
+            "label": "Vimeo",
+            "url": "https://vimeo.com/"
+        }
+    ],
+    "samples": {
+        "email": "hello@motiongallery.example",
+        "address": "Dhaka, Bangladesh",
+        "location": "Dhaka, Bangladesh",
+        "instagram": "https://www.instagram.com/"
+    }
+}

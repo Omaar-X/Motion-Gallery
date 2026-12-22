@@ -1,0 +1,137 @@
+{
+    "_note": "Sample content. All placeholder text can be replaced from the admin panel (Phase 04) or by editing this file.",
+    "marquee": [
+        "Portraits",
+        "Landscapes",
+        "Street",
+        "Architecture",
+        "Documentary",
+        "Film"
+    ],
+    "statement": {
+        "eyebrow": "(01) The studio",
+        "text": "We photograph the part of a moment that *moves* — the breath before a shutter, the light that will not wait. Every frame is made slowly, then shown the way it deserves to be seen.",
+        "cta": {
+            "label": "Read our story",
+            "href": "/about"
+        }
+    },
+    "feature": {
+        "eyebrow": "Now showing",
+        "title": "Midnight *Transit*",
+        "text": "A year of nights on the city's last routes. Forty-two frames of neon, steam and the quiet crew that keeps everything moving until morning.",
+        "meta": [
+            {
+                "label": "Dates",
+                "value": "14 Aug — 22 Sep 2026",
+                "demo": true
+            },
+            {
+                "label": "Location",
+                "value": "Main hall, Dhaka",
+                "demo": true
+            },
+            {
+                "label": "Frames",
+                "value": "42 prints",
+                "demo": true
+            }
+        ],
+        "cta": {
+            "label": "View the series",
+            "href": "/collections/midnight-transit"
+        },
+        "tone": "dusk",
+        "shape": "horizon",
+        "image": ""
+    },
+    "approach": {
+        "heading": "How we *see*",
+        "intro": "Three habits behind every frame in the archive.",
+        "steps": [
+            {
+                "number": "01",
+                "title": "Observe",
+                "text": "We arrive early and stay late. Most of the work is waiting for the light to decide."
+            },
+            {
+                "number": "02",
+                "title": "Compose",
+                "text": "Frame, edge, shadow. A photograph is what you choose to leave out."
+            },
+            {
+                "number": "03",
+                "title": "Develop",
+                "text": "Slow grading, honest contrast and prints made to be looked at for a long time."
+            }
+        ]
+    },
+    "about": {
+        "eyebrow": "(03) About",
+        "heading": "Made by a small team that *loves waiting.*",
+        "paragraphs": [
+            "Motion Gallery is an independent photography studio and living archive. We make series about places and people, and we show them the way a film is shown — in sequence, with silence between frames.",
+            "This site is the archive in progress: new collections, exhibitions and stories are added as they are finished."
+        ],
+        "tone": "rose",
+        "shape": "arch",
+        "image": "",
+        "stats": [
+            {
+                "value": 12,
+                "suffix": "+",
+                "label": "Years behind the lens",
+                "demo": true
+            },
+            {
+                "value": 24,
+                "suffix": "",
+                "label": "Series completed",
+                "demo": true
+            },
+            {
+                "value": 180,
+                "suffix": "+",
+                "label": "Frames exhibited",
+                "demo": true
+            },
+            {
+                "value": 9,
+                "suffix": "",
+                "label": "Exhibitions",
+                "demo": true
+            }
+        ]
+    },
+    "quotes": {
+        "heading": "Kind *words*",
+        "items": [
+            {
+                "text": "Replace this with a real line from a curator, client or publication. Keep it to one or two sentences.",
+                "author": "Client Name",
+                "role": "Role, Organisation",
+                "demo": true
+            },
+            {
+                "text": "A second placeholder quote. The layout is built to carry short, confident praise.",
+                "author": "Curator Name",
+                "role": "Gallery or Festival",
+                "demo": true
+            },
+            {
+                "text": "A third placeholder quote, ready to be swapped from the admin panel later.",
+                "author": "Editor Name",
+                "role": "Publication",
+                "demo": true
+            }
+        ]
+    },
+    "cta": {
+        "eyebrow": "(05) Contact",
+        "heading": "Let's make something *move.*",
+        "text": "Commissions, exhibitions, collaborations or just a good conversation about light — write to us.",
+        "button": {
+            "label": "Start a conversation"
+        }
+    }
+}

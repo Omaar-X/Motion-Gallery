@@ -1,0 +1,18 @@
+{
+  "_note": "key = which page highlights the link. href may be any site path. Footer list is independent of the header.",
+  "primary": [
+    { "key": "home",        "label": "Home",        "href": "/" },
+    { "key": "gallery",     "label": "Gallery",     "href": "/gallery" },
+    { "key": "collections", "label": "Collections", "href": "/collections" },
+    { "key": "about",       "label": "About",       "href": "/about" },
+    { "key": "contact",     "label": "Contact",     "href": "/contact" }
+  ],
+  "cta": { "label": "Enquire", "href": "/contact" },
+  "footer": [
+    { "label": "Home",        "href": "/" },
+    { "label": "Gallery",     "href": "/gallery" },
+    { "label": "Collections", "href": "/collections" },
+    { "label": "About",       "href": "/about" },
+    { "label": "Contact",     "href": "/contact" }
+  ]
+}

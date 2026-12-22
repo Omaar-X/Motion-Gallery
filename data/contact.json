@@ -1,0 +1,11 @@
+{
+  "_note": "Copy for the Contact page. The channels themselves (email, phone, WhatsApp, Facebook, Instagram, address, Google Maps link) live in site.json and are hidden when empty.",
+  "seo": { "title": "Contact", "description": "Get in touch with Motion Gallery with a question about a series, an image or the gallery." },
+  "eyebrow": "(05) Contact",
+  "title_lines": ["Let's *talk*", "about light."],
+  "intro": "For a question about a series, a single image or the gallery itself, write to us.",
+  "channels_heading": "Reach us",
+  "address_heading": "Visit",
+  "maps_label": "Open in Google Maps",
+  "note": ""
+}
