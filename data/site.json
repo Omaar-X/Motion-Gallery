@@ -1,12 +1,13 @@
 {
     "_note": "Edit this in the admin panel (Contact Page, Logo & Branding). Values listed under \"samples\" are the delivered examples: they are hidden on the live website until they are replaced or confirmed.",
-    "name": "Motion Gallery",
+    "name": "The Art House",
     "wordmark": [
-        "MOTION",
-        "GALLERY"
+        "THE ART",
+        "HOUSE."
     ],
-    "tagline": "Light, in motion.",
-    "description": "Motion Gallery is a cinematic photography portfolio — series, stories and single frames about light, movement and the quiet moments in between.",
+    "tagline": "Painting, works on paper and sculpture.",
+    "hide_samples": true,
+    "description": "The Art House is an online exhibition of contemporary art: paintings, works on paper and sculpture, shown with space and care.",
     "language": "en",
     "locale": "en_US",
     "email": "hello@motiongallery.example",

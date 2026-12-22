@@ -1,5 +1,8 @@
 <?php
-/** Site footer with oversized wordmark. */
+/**
+ * Site footer (dark): the name and one line on the left, the footer links and any real social addresses on the right,
+ * copyright and tagline in a quiet last row. Social networks are written out as words and appear only with a real address.
+ */
 declare(strict_types=1);
 
 defined('MG_ROOT') or exit;
@@ -10,50 +13,50 @@ $foot   = Content::optional('footer');
 $links  = real_items($nav['footer'] ?? []);
 $social = ($foot['show_social'] ?? true) !== false ? social_links($site) : [];
 $logo   = usable_image(Settings::group('branding')['logo_footer']);
-$name   = (string) ($site['name'] ?? 'Motion Gallery');
+$name   = (string) ($site['name'] ?? 'The Art House');
+$word   = trim(implode(' ', array_map('strval', (array) ($site['wordmark'] ?? ['THE ART', 'HOUSE.']))));
 $credit = trim((string) ($foot['copyright'] ?? '')) !== '' ? (string) $foot['copyright'] : $name . '. All rights reserved.';
-$note   = (string) ($foot['note'] ?? 'All photographs © the artist. Placeholder visuals shown until originals are added.');
-$word  = $site['wordmark'] ?? ['MOTION', 'GALLERY'];
+$line   = trim((string) ($foot['note'] ?? '')) !== '' ? (string) $foot['note'] : 'An online exhibition of contemporary art.';
+$motto  = (string) ($site['tagline'] ?? '');
+$email  = (string) ($site['email'] ?? '');
 ?>
-<footer class="site-footer">
-  <div class="container site-footer__grid">
-    <div class="site-footer__col site-footer__about">
-      <?php if ($logo !== null): ?><img class="site-footer__logo" src="<?= e(image_url($logo)) ?>" alt="<?= e($name) ?>" loading="lazy"><?php endif; ?>
-      <p class="site-footer__tag"><?= e($site['tagline'] ?? '') ?></p>
-      <p class="muted"><?= e($site['location'] ?? '') ?></p>
+<footer class="site-footer ah-foot">
+  <div class="container ah-foot__top">
+    <div class="ah-foot__brand">
+      <?php if ($logo !== null): ?>
+        <img class="site-footer__logo" src="<?= e(image_url($logo)) ?>" alt="<?= e($name) ?>" loading="lazy">
+      <?php else: ?>
+        <p class="ah-foot__name"><?= e($word !== '' ? $word : $name) ?></p>
+      <?php endif; ?>
+      <p class="ah-foot__line"><?= e($line) ?></p>
     </div>
 
-    <nav class="site-footer__col" aria-label="Footer">
-      <p class="site-footer__label"><?= e(($foot['explore_label'] ?? '') ?: 'Explore') ?></p>
-      <ul>
-        <?php foreach ($links as $l): if (!is_array($l)) { continue; } ?>
-          <li><a class="link-underline" href="<?= e(safe_href($l['href'] ?? '/')) ?>"><?= e($l['label'] ?? '') ?></a></li>
-        <?php endforeach; ?>
-      </ul>
-    </nav>
+    <div class="ah-foot__links">
+      <?php if ($links !== []): ?>
+      <nav aria-label="Footer">
+        <ul class="ah-foot__list">
+          <?php foreach ($links as $l): ?>
+            <li><a href="<?= e(safe_href($l['href'] ?? '/')) ?>"><?= e($l['label'] ?? '') ?></a></li>
+          <?php endforeach; ?>
+        </ul>
+      </nav>
+      <?php endif; ?>
 
-    <div class="site-footer__col">
-      <?php if ($social !== []): ?>
-      <p class="site-footer__label"><?= e(($foot['follow_label'] ?? '') ?: 'Follow') ?></p>
-      <ul>
+      <?php if ($social !== [] || $email !== ''): ?>
+      <ul class="ah-foot__list ah-foot__list--quiet" aria-label="Elsewhere">
         <?php foreach ($social as $s): ?>
-          <li><a class="link-underline" href="<?= e($s['url']) ?>" target="_blank" rel="noopener noreferrer"><?= e($s['label']) ?></a></li>
+          <li><a href="<?= e($s['url']) ?>" target="_blank" rel="noopener noreferrer"><?= e($s['label']) ?></a></li>
         <?php endforeach; ?>
+        <?php if ($email !== ''): ?>
+          <li><a href="mailto:<?= e($email) ?>"><?= e($email) ?></a></li>
+        <?php endif; ?>
       </ul>
       <?php endif; ?>
     </div>
-
-    <div class="site-footer__col site-footer__top">
-      <?php if (($foot['show_top'] ?? true) !== false): ?><a class="icon-btn icon-btn--lg" href="#top" aria-label="Back to top" data-to-top><?= icon('arrow-up') ?></a><?php endif; ?>
-    </div>
   </div>
 
-  <?php if (($foot['show_wordmark'] ?? true) !== false): ?>
-  <p class="site-footer__word" aria-hidden="true"><span><?= e($word[0] ?? 'MOTION') ?></span><span><?= e($word[1] ?? 'GALLERY') ?></span></p>
-  <?php endif; ?>
-
-  <div class="container site-footer__legal">
+  <div class="container ah-foot__legal">
     <p>&copy; <?= e(date('Y')) ?> <?= e($credit) ?></p>
-    <?php if ($note !== ''): ?><p class="muted"><?= e($note) ?></p><?php endif; ?>
+    <?php if ($motto !== ''): ?><p><?= e($motto) ?></p><?php endif; ?>
   </div>
 </footer>

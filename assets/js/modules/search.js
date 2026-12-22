@@ -99,7 +99,7 @@ export function initSearch() {
     const a = el('a', 'search-panel__all');
     a.href = `${action}?q=${encodeURIComponent(q)}`;
     a.append(el('span', '', n > 0 ? `See all ${n} ${n === 1 ? 'result' : 'results'}` : 'Open the search page'));
-    a.insertAdjacentHTML('beforeend', '<svg class="icon" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"/></svg>');
+    a.insertAdjacentHTML('beforeend', '<svg class="icon" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="butt" stroke-linejoin="miter" aria-hidden="true"><path d="M2.5 12h18.2M14.6 6.3c1.5 2.6 3.6 4.7 6.3 5.7-2.7 1-4.8 3.1-6.3 5.7"/></svg>');
     return a;
   };
 

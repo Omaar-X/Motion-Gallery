@@ -1,44 +1,424 @@
 {
-  "_note": "Sample content. Every photograph on the site lives here. id = stable unique id (used by the fullscreen viewer in Phase 03 and by the admin panel). category = slug from 'categories'. collection = slug from collections.json. title is optional (leave '' to hide it). image = uploads/... path; leave '' for the CSS placeholder (tone + shape + ratio). OPTIONAL per image (shown only when filled in, see README): thumb, medium, large (uploads/... versions), original (storage/originals/..., private), description, artist, location, dimensions, width, height, copyright, alt, order (number), featured (true/false), visibility ('published' | 'draft' | 'hidden'), created (YYYY-MM-DD).",
-  "page": {
-    "seo": { "title": "Gallery", "description": "The full archive of Motion Gallery — portraits, nature, architecture, abstract, landscape and fine art." },
-    "eyebrow": "(02) Gallery",
-    "title_lines": ["The *Gallery*"],
-    "intro": "Every frame in one place. Filter by subject, or switch to the editorial view and take it slowly.",
-    "show_titles": true,
-    "default_view": "grid"
-  },
-  "categories": [
-    { "slug": "portrait",     "label": "Portrait" },
-    { "slug": "nature",       "label": "Nature" },
-    { "slug": "architecture", "label": "Architecture" },
-    { "slug": "abstract",     "label": "Abstract" },
-    { "slug": "landscape",    "label": "Landscape" },
-    { "slug": "fine-art",     "label": "Fine Art" }
-  ],
-  "items": [    { "id": "g01", "title": "Last Tram", "category": "architecture", "collection": "midnight-transit", "year": "2025", "tone": "dusk", "shape": "horizon", "ratio": "4/5", "image": "" },
-    { "id": "g02", "title": "Neon Rain", "category": "abstract", "collection": "midnight-transit", "year": "2025", "tone": "dusk", "shape": "diagonal", "ratio": "3/2", "image": "" },
-    { "id": "g03", "title": "Night Shift", "category": "portrait", "collection": "midnight-transit", "year": "2025", "tone": "mono", "shape": "diagonal", "ratio": "2/3", "image": "" },
-    { "id": "g04", "title": "Platform Nine", "category": "architecture", "collection": "midnight-transit", "year": "2025", "tone": "mono", "shape": "stripes", "ratio": "1/1", "image": "" },
-    { "id": "g05", "title": "Low Tide, 6:12", "category": "landscape", "collection": "salt-and-silence", "year": "2024", "tone": "ocean", "shape": "orb", "ratio": "1/1", "image": "" },
-    { "id": "g06", "title": "Salt Pans", "category": "landscape", "collection": "salt-and-silence", "year": "2024", "tone": "ice", "shape": "stripes", "ratio": "4/5", "image": "" },
-    { "id": "g07", "title": "Fog Line", "category": "nature", "collection": "salt-and-silence", "year": "2024", "tone": "ocean", "shape": "horizon", "ratio": "16/10", "image": "" },
-    { "id": "g08", "title": "Rain on Tin", "category": "nature", "collection": "monsoon-hours", "year": "2025", "tone": "forest", "shape": "diagonal", "ratio": "3/2", "image": "" },
-    { "id": "g09", "title": "First Drops", "category": "nature", "collection": "monsoon-hours", "year": "2025", "tone": "forest", "shape": "orb", "ratio": "3/4", "image": "" },
-    { "id": "g10", "title": "Umbrella Hour", "category": "portrait", "collection": "monsoon-hours", "year": "2025", "tone": "forest", "shape": "stripes", "ratio": "4/5", "image": "" },
-    { "id": "g11", "title": "Green Light", "category": "abstract", "collection": "monsoon-hours", "year": "2025", "tone": "forest", "shape": "horizon", "ratio": "1/1", "image": "" },
-    { "id": "g12", "title": "Stairwell", "category": "architecture", "collection": "quiet-architecture", "year": "2023", "tone": "ember", "shape": "arch", "ratio": "2/3", "image": "" },
-    { "id": "g13", "title": "Concrete Hymn", "category": "architecture", "collection": "quiet-architecture", "year": "2023", "tone": "mono", "shape": "arch", "ratio": "4/5", "image": "" },
-    { "id": "g14", "title": "Shadow Study", "category": "abstract", "collection": "quiet-architecture", "year": "2023", "tone": "ember", "shape": "diagonal", "ratio": "3/2", "image": "" },
-    { "id": "g15", "title": "Open Court", "category": "architecture", "collection": "quiet-architecture", "year": "2023", "tone": "gold", "shape": "horizon", "ratio": "16/10", "image": "" },
-    { "id": "g16", "title": "Lamp, Left", "category": "portrait", "collection": "velvet-studio", "year": "2024", "tone": "rose", "shape": "stripes", "ratio": "4/5", "image": "" },
-    { "id": "g17", "title": "Afternoon Sitter", "category": "portrait", "collection": "velvet-studio", "year": "2024", "tone": "rose", "shape": "orb", "ratio": "3/4", "image": "" },
-    { "id": "g18", "title": "Drapery", "category": "fine-art", "collection": "velvet-studio", "year": "2024", "tone": "rose", "shape": "arch", "ratio": "2/3", "image": "" },
-    { "id": "g19", "title": "Still, With Light", "category": "fine-art", "collection": "velvet-studio", "year": "2024", "tone": "gold", "shape": "orb", "ratio": "1/1", "image": "" },
-    { "id": "g20", "title": "Pigment Study", "category": "fine-art", "collection": "velvet-studio", "year": "2024", "tone": "dusk", "shape": "orb", "ratio": "4/5", "image": "" },
-    { "id": "g21", "title": "Braided River", "category": "landscape", "collection": "golden-delta", "year": "2022", "tone": "gold", "shape": "horizon", "ratio": "16/10", "image": "" },
-    { "id": "g22", "title": "Field Geometry", "category": "landscape", "collection": "golden-delta", "year": "2022", "tone": "gold", "shape": "stripes", "ratio": "4/5", "image": "" },
-    { "id": "g23", "title": "Silt & Sky", "category": "landscape", "collection": "golden-delta", "year": "2022", "tone": "ice", "shape": "horizon", "ratio": "3/2", "image": "" },
-    { "id": "g24", "title": "Heat Haze", "category": "abstract", "collection": "golden-delta", "year": "2022", "tone": "gold", "shape": "diagonal", "ratio": "3/4", "image": "" }
-  ]
+    "_note": "Sample content. Every photograph on the site lives here. id = stable unique id (used by the fullscreen viewer in Phase 03 and by the admin panel). category = slug from 'categories'. collection = slug from collections.json. title is optional (leave '' to hide it). image = uploads/... path; leave '' for the CSS placeholder (tone + shape + ratio). OPTIONAL per image (shown only when filled in, see README): thumb, medium, large (uploads/... versions), original (storage/originals/..., private), description, artist, location, dimensions, width, height, copyright, alt, order (number), featured (true/false), visibility ('published' | 'draft' | 'hidden'), created (YYYY-MM-DD).",
+    "page": {
+        "seo": {
+            "title": "Gallery",
+            "description": "Every work in the collection: painting, works on paper, sculpture and views of the exhibition."
+        },
+        "eyebrow": "(02) Gallery",
+        "title_lines": [
+            "The *Gallery*"
+        ],
+        "intro": "Every work in one place. Filter by kind, or switch to the editorial view and take it slowly.",
+        "show_titles": true,
+        "default_view": "grid"
+    },
+    "categories": [
+        {
+            "slug": "exhibition-views",
+            "label": "Exhibition views"
+        },
+        {
+            "slug": "sculpture",
+            "label": "Sculpture"
+        },
+        {
+            "slug": "works-on-paper",
+            "label": "Works on paper"
+        },
+        {
+            "slug": "paintings",
+            "label": "Paintings"
+        },
+        {
+            "slug": "portrait",
+            "label": "Portrait"
+        },
+        {
+            "slug": "nature",
+            "label": "Nature"
+        },
+        {
+            "slug": "architecture",
+            "label": "Architecture"
+        },
+        {
+            "slug": "abstract",
+            "label": "Abstract"
+        },
+        {
+            "slug": "landscape",
+            "label": "Landscape"
+        },
+        {
+            "slug": "fine-art",
+            "label": "Fine art"
+        }
+    ],
+    "items": [
+        {
+            "id": "ah-01",
+            "title": "The main hall",
+            "category": "exhibition-views",
+            "collection": "",
+            "year": "",
+            "image": "uploads/media/pic-10-bcd884448e-large.webp",
+            "alt": "Framed paintings and works on paper line both walls of the main hall; a large figurative canvas holds the right-hand wall.",
+            "description": "Framed paintings and works on paper line both walls of the main hall; a large figurative canvas holds the right-hand wall."
+        },
+        {
+            "id": "ah-02",
+            "title": "The long gallery",
+            "category": "exhibition-views",
+            "collection": "",
+            "year": "",
+            "image": "uploads/media/pic-5-018e01c5db-large.webp",
+            "alt": "A long run of framed paintings under track lights, with works on paper resting along the far wall.",
+            "description": "A long run of framed paintings under track lights, with works on paper resting along the far wall."
+        },
+        {
+            "id": "ah-03",
+            "title": "The painting wall",
+            "category": "paintings",
+            "collection": "",
+            "year": "",
+            "image": "uploads/media/art-1-0d0e90c8c9-large.webp",
+            "alt": "A dense hang of paintings in white and dark frames: figures, horses and portraits in yellow, green and blue.",
+            "description": "A dense hang of paintings in white and dark frames: figures, horses and portraits in yellow, green and blue."
+        },
+        {
+            "id": "ah-04",
+            "title": "The painting wall, closer",
+            "category": "paintings",
+            "collection": "",
+            "year": "",
+            "image": "uploads/media/pic-6-1df57c258c-large.webp",
+            "alt": "The painting wall from closer in, with the quieter blue-grey figure studies on the left.",
+            "description": "The painting wall from closer in, with the quieter blue-grey figure studies on the left."
+        },
+        {
+            "id": "ah-05",
+            "title": "Works on paper",
+            "category": "works-on-paper",
+            "collection": "",
+            "year": "",
+            "image": "uploads/media/pic-7-9fd6c553a0-large.webp",
+            "alt": "Ink drawings and black-and-white prints in white and dark frames, with a small seating corner for visitors.",
+            "description": "Ink drawings and black-and-white prints in white and dark frames, with a small seating corner for visitors."
+        },
+        {
+            "id": "ah-06",
+            "title": "Ten framed works",
+            "category": "paintings",
+            "collection": "",
+            "year": "",
+            "image": "uploads/media/pic-8-afe4d46f49-large.webp",
+            "alt": "A wall of ten framed works: abstract fields, a market lane, a portrait study, a still life and watercolour landscapes.",
+            "description": "A wall of ten framed works: abstract fields, a market lane, a portrait study, a still life and watercolour landscapes."
+        },
+        {
+            "id": "ah-07",
+            "title": "The watercolour corridor",
+            "category": "works-on-paper",
+            "collection": "",
+            "year": "",
+            "image": "uploads/media/pic-9-36d68be3dc-large.webp",
+            "alt": "A corridor of watercolours and mixed works leading back towards the main hall.",
+            "description": "A corridor of watercolours and mixed works leading back towards the main hall."
+        },
+        {
+            "id": "ah-08",
+            "title": "Sculpture in the window",
+            "category": "sculpture",
+            "collection": "",
+            "year": "",
+            "image": "uploads/media/pic4-4452a8bf50-large.webp",
+            "alt": "A sculpture of weathered wood, set in a window niche between two walls of framed works.",
+            "description": "A sculpture of weathered wood, set in a window niche between two walls of framed works."
+        },
+        {
+            "id": "ah-09",
+            "title": "Exhibition view",
+            "category": "exhibition-views",
+            "collection": "",
+            "year": "",
+            "image": "uploads/media/art-2-c4a2f4e3e9-large.webp",
+            "alt": "The exhibition space in one wide view: painting walls on the left, works on paper on the right.",
+            "description": "The exhibition space in one wide view: painting walls on the left, works on paper on the right."
+        },
+        {
+            "id": "ah-10",
+            "title": "The hall in panorama",
+            "category": "exhibition-views",
+            "collection": "",
+            "year": "",
+            "image": "uploads/media/art-pic-3-f229f8036e-large.webp",
+            "alt": "The whole hall from the painting wall to the seating area, in a single panorama.",
+            "description": "The whole hall from the painting wall to the seating area, in a single panorama."
+        },
+        {
+            "id": "g01",
+            "title": "Last Tram",
+            "category": "architecture",
+            "collection": "midnight-transit",
+            "year": "2025",
+            "tone": "dusk",
+            "shape": "horizon",
+            "ratio": "4/5",
+            "image": ""
+        },
+        {
+            "id": "g02",
+            "title": "Neon Rain",
+            "category": "abstract",
+            "collection": "midnight-transit",
+            "year": "2025",
+            "tone": "dusk",
+            "shape": "diagonal",
+            "ratio": "3/2",
+            "image": ""
+        },
+        {
+            "id": "g03",
+            "title": "Night Shift",
+            "category": "portrait",
+            "collection": "midnight-transit",
+            "year": "2025",
+            "tone": "mono",
+            "shape": "diagonal",
+            "ratio": "2/3",
+            "image": ""
+        },
+        {
+            "id": "g04",
+            "title": "Platform Nine",
+            "category": "architecture",
+            "collection": "midnight-transit",
+            "year": "2025",
+            "tone": "mono",
+            "shape": "stripes",
+            "ratio": "1/1",
+            "image": ""
+        },
+        {
+            "id": "g05",
+            "title": "Low Tide, 6:12",
+            "category": "landscape",
+            "collection": "salt-and-silence",
+            "year": "2024",
+            "tone": "ocean",
+            "shape": "orb",
+            "ratio": "1/1",
+            "image": ""
+        },
+        {
+            "id": "g06",
+            "title": "Salt Pans",
+            "category": "landscape",
+            "collection": "salt-and-silence",
+            "year": "2024",
+            "tone": "ice",
+            "shape": "stripes",
+            "ratio": "4/5",
+            "image": ""
+        },
+        {
+            "id": "g07",
+            "title": "Fog Line",
+            "category": "nature",
+            "collection": "salt-and-silence",
+            "year": "2024",
+            "tone": "ocean",
+            "shape": "horizon",
+            "ratio": "16/10",
+            "image": ""
+        },
+        {
+            "id": "g08",
+            "title": "Rain on Tin",
+            "category": "nature",
+            "collection": "monsoon-hours",
+            "year": "2025",
+            "tone": "forest",
+            "shape": "diagonal",
+            "ratio": "3/2",
+            "image": ""
+        },
+        {
+            "id": "g09",
+            "title": "First Drops",
+            "category": "nature",
+            "collection": "monsoon-hours",
+            "year": "2025",
+            "tone": "forest",
+            "shape": "orb",
+            "ratio": "3/4",
+            "image": ""
+        },
+        {
+            "id": "g10",
+            "title": "Umbrella Hour",
+            "category": "portrait",
+            "collection": "monsoon-hours",
+            "year": "2025",
+            "tone": "forest",
+            "shape": "stripes",
+            "ratio": "4/5",
+            "image": ""
+        },
+        {
+            "id": "g11",
+            "title": "Green Light",
+            "category": "abstract",
+            "collection": "monsoon-hours",
+            "year": "2025",
+            "tone": "forest",
+            "shape": "horizon",
+            "ratio": "1/1",
+            "image": ""
+        },
+        {
+            "id": "g12",
+            "title": "Stairwell",
+            "category": "architecture",
+            "collection": "quiet-architecture",
+            "year": "2023",
+            "tone": "ember",
+            "shape": "arch",
+            "ratio": "2/3",
+            "image": ""
+        },
+        {
+            "id": "g13",
+            "title": "Concrete Hymn",
+            "category": "architecture",
+            "collection": "quiet-architecture",
+            "year": "2023",
+            "tone": "mono",
+            "shape": "arch",
+            "ratio": "4/5",
+            "image": ""
+        },
+        {
+            "id": "g14",
+            "title": "Shadow Study",
+            "category": "abstract",
+            "collection": "quiet-architecture",
+            "year": "2023",
+            "tone": "ember",
+            "shape": "diagonal",
+            "ratio": "3/2",
+            "image": ""
+        },
+        {
+            "id": "g15",
+            "title": "Open Court",
+            "category": "architecture",
+            "collection": "quiet-architecture",
+            "year": "2023",
+            "tone": "gold",
+            "shape": "horizon",
+            "ratio": "16/10",
+            "image": ""
+        },
+        {
+            "id": "g16",
+            "title": "Lamp, Left",
+            "category": "portrait",
+            "collection": "velvet-studio",
+            "year": "2024",
+            "tone": "rose",
+            "shape": "stripes",
+            "ratio": "4/5",
+            "image": ""
+        },
+        {
+            "id": "g17",
+            "title": "Afternoon Sitter",
+            "category": "portrait",
+            "collection": "velvet-studio",
+            "year": "2024",
+            "tone": "rose",
+            "shape": "orb",
+            "ratio": "3/4",
+            "image": ""
+        },
+        {
+            "id": "g18",
+            "title": "Drapery",
+            "category": "fine-art",
+            "collection": "velvet-studio",
+            "year": "2024",
+            "tone": "rose",
+            "shape": "arch",
+            "ratio": "2/3",
+            "image": ""
+        },
+        {
+            "id": "g19",
+            "title": "Still, With Light",
+            "category": "fine-art",
+            "collection": "velvet-studio",
+            "year": "2024",
+            "tone": "gold",
+            "shape": "orb",
+            "ratio": "1/1",
+            "image": ""
+        },
+        {
+            "id": "g20",
+            "title": "Pigment Study",
+            "category": "fine-art",
+            "collection": "velvet-studio",
+            "year": "2024",
+            "tone": "dusk",
+            "shape": "orb",
+            "ratio": "4/5",
+            "image": ""
+        },
+        {
+            "id": "g21",
+            "title": "Braided River",
+            "category": "landscape",
+            "collection": "golden-delta",
+            "year": "2022",
+            "tone": "gold",
+            "shape": "horizon",
+            "ratio": "16/10",
+            "image": ""
+        },
+        {
+            "id": "g22",
+            "title": "Field Geometry",
+            "category": "landscape",
+            "collection": "golden-delta",
+            "year": "2022",
+            "tone": "gold",
+            "shape": "stripes",
+            "ratio": "4/5",
+            "image": ""
+        },
+        {
+            "id": "g23",
+            "title": "Silt & Sky",
+            "category": "landscape",
+            "collection": "golden-delta",
+            "year": "2022",
+            "tone": "ice",
+            "shape": "horizon",
+            "ratio": "3/2",
+            "image": ""
+        },
+        {
+            "id": "g24",
+            "title": "Heat Haze",
+            "category": "abstract",
+            "collection": "golden-delta",
+            "year": "2022",
+            "tone": "gold",
+            "shape": "diagonal",
+            "ratio": "3/4",
+            "image": ""
+        }
+    ]
 }

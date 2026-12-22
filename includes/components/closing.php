@@ -9,7 +9,7 @@ $secondary = is_array($secondary ?? null) ? $secondary : null;
 ?>
 <section class="closing section" aria-label="Next">
   <div class="container closing__inner">
-    <?php if (!empty($eyebrow)): ?><p class="eyebrow" data-reveal><?= e($eyebrow) ?></p><?php endif; ?>
+    <?php if (!empty($eyebrow)): ?><p class="eyebrow" data-reveal><?= e(numbered($eyebrow)) ?></p><?php endif; ?>
     <h2 class="closing__title display-lg" data-split="words"><?= rich($heading ?? '') ?></h2>
     <div class="closing__actions" data-reveal>
       <?php if (!empty($primary['label'])): ?>

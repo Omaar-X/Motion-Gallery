@@ -37,7 +37,7 @@ $touchIcon   = usable_image(Settings::group('branding')['touch']);
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title><?= e($fullTitle) ?></title>
 <meta name="description" content="<?= e($description) ?>">
-<meta name="theme-color" content="<?= e(Content::optional('appearance')['background'] ?? $site['theme_color'] ?? '#0b0a09') ?>">
+<meta name="theme-color" content="<?= e(Settings::group('appearance')['background']) ?>">
 <meta name="color-scheme" content="dark">
 <meta name="mg-base" content="<?= e(base_path()) ?>">
 <?php if ($changes !== []): ?>

@@ -9,7 +9,7 @@ $animate = ($s['animate'] ?? true) !== false;
 ?>
 <section class="statement section" id="intro" data-section="intro">
   <div class="container statement__grid">
-    <p class="eyebrow statement__eyebrow" data-reveal><?= e($s['eyebrow'] ?? '') ?></p>
+    <p class="eyebrow statement__eyebrow" data-reveal><?= e(numbered($s['eyebrow'] ?? '')) ?></p>
     <div class="statement__body">
       <p class="statement__text display-md"<?= $animate ? ' data-scrub' : '' ?>><?= rich($s['text'] ?? '') ?></p>
       <?php if (!empty($s['description'])): ?>

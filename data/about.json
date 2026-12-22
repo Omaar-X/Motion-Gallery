@@ -1,63 +1,113 @@
 {
-  "_note": "Sample copy. It describes the intentions of the gallery only — no awards, clients, press or dates are claimed. Replace with the real story. *word* = amber accent.",
-  "seo": { "title": "About", "description": "The ideas behind Motion Gallery: slow photography, cinematic presentation and respect for the frame." },
-  "hero": {
-    "eyebrow": "(04) About",
-    "title_lines": ["A gallery for", "*unhurried* light."],
-    "intro": "Motion Gallery is a place to look slowly — at series, single frames and the stories that connect them."
-  },
-  "introduction": {
-    "label": "(01) The gallery",
-    "heading": "Photographs deserve *a little silence* around them.",
-    "paragraphs": [
-      "Motion Gallery brings photographic work together as a quiet, cinematic space: each series is shown whole, each frame is given room.",
-      "The site is built the way a good exhibition is hung — with pacing, with pauses, and with nothing competing for your attention."
-    ],
-    "image": { "tone": "dusk", "shape": "horizon", "ratio": "4/5", "image": "", "caption": "Image placeholder — gallery interior" }
-  },
-  "band": {
-    "tone": "ember", "shape": "arch", "image": "",
-    "caption": "Full-width image placeholder",
-    "statement": "We photograph the part of a moment that *moves*."
-  },
-  "story": {
-    "heading": "How the work *unfolds*",
-    "sections": [
-      {
-        "label": "01",
-        "title": "Looking first",
-        "text": "Every body of work starts with long, unhurried looking. Places are visited more than once; the light is allowed to change its mind.",
-        "image": { "tone": "ocean", "shape": "orb", "ratio": "3/2", "image": "", "caption": "Image placeholder" }
-      },
-      {
-        "label": "02",
-        "title": "Editing with restraint",
-        "text": "Only the frames that can stand alone — and also belong to a series — are kept. The edit is quiet, and it is the real work.",
-        "image": { "tone": "forest", "shape": "diagonal", "ratio": "4/5", "image": "", "caption": "Image placeholder" }
-      },
-      {
-        "label": "03",
-        "title": "Showing it properly",
-        "text": "Images are presented large, in sequence, with space between them — on screen as on a gallery wall.",
-        "image": { "tone": "rose", "shape": "stripes", "ratio": "3/2", "image": "", "caption": "Image placeholder" }
-      }
-    ]
-  },
-  "philosophy": {
-    "label": "(02) Philosophy",
-    "heading": "Gallery *philosophy*",
-    "intro": "Four ideas that guide every decision, from how a series is edited to how a page moves.",
-    "principles": [
-      { "title": "Slow over fast", "text": "Fewer images, shown longer. Attention is the only thing a photograph asks for." },
-      { "title": "Series over singles", "text": "A frame says something; a sequence says why. Work is shown in the order it was meant to be read." },
-      { "title": "Presence over decoration", "text": "Motion serves the image. Nothing moves unless it helps you look." },
-      { "title": "Respect for the frame", "text": "No crops that were not chosen, no captions that explain too much." }
-    ]
-  },
-  "closing": {
-    "eyebrow": "Next",
-    "heading": "See the work, or *say hello.*",
-    "primary": { "label": "Explore collections", "href": "/collections" },
-    "secondary": { "label": "Get in touch", "href": "/contact" }
-  }
+    "_note": "Sample copy. It describes the intentions of the gallery only — no awards, clients, press or dates are claimed. Replace with the real story. *word* = amber accent.",
+    "seo": {
+        "title": "About",
+        "description": "About The Art House: an online exhibition of painting, works on paper and sculpture, and how it is shown."
+    },
+    "hero": {
+        "eyebrow": "About",
+        "title_lines": [
+            "A gallery for",
+            "*unhurried* looking."
+        ],
+        "intro": "The Art House is a place to look slowly — at paintings, works on paper and sculpture, one work at a time."
+    },
+    "introduction": {
+        "label": "The gallery",
+        "heading": "Art deserves *a little silence* around it.",
+        "paragraphs": [
+            "The Art House brings paintings, drawings, watercolours and sculpture together online, photographed where they hang and shown with room around each work.",
+            "The site is laid out the way a good exhibition is hung: with pacing, with pauses, and with nothing competing for your attention."
+        ],
+        "image": {
+            "tone": "dusk",
+            "shape": "horizon",
+            "ratio": "4/5",
+            "image": "",
+            "caption": "Image placeholder — gallery interior"
+        }
+    },
+    "band": {
+        "tone": "ember",
+        "shape": "arch",
+        "image": "",
+        "caption": "Full-width image placeholder",
+        "statement": "Show the work, then *step aside.*"
+    },
+    "story": {
+        "heading": "How the work is *shown*",
+        "sections": [
+            {
+                "label": "01",
+                "title": "In its room",
+                "text": "Works are shown as installation photographs, so their scale and their neighbours stay part of the picture.",
+                "image": {
+                    "tone": "ocean",
+                    "shape": "orb",
+                    "ratio": "3/2",
+                    "image": "",
+                    "caption": "Image placeholder"
+                }
+            },
+            {
+                "label": "02",
+                "title": "Chosen with restraint",
+                "text": "Fewer works, shown larger. A picture earns its place by holding the eye on its own and beside the others.",
+                "image": {
+                    "tone": "forest",
+                    "shape": "diagonal",
+                    "ratio": "4/5",
+                    "image": "",
+                    "caption": "Image placeholder"
+                }
+            },
+            {
+                "label": "03",
+                "title": "Seen full screen",
+                "text": "Every image opens full screen with its title and a short note, and nothing else laid over it.",
+                "image": {
+                    "tone": "rose",
+                    "shape": "stripes",
+                    "ratio": "3/2",
+                    "image": "",
+                    "caption": "Image placeholder"
+                }
+            }
+        ]
+    },
+    "philosophy": {
+        "label": "Philosophy",
+        "heading": "What *guides* the gallery",
+        "intro": "Four ideas behind every decision, from what is shown to how a page moves.",
+        "principles": [
+            {
+                "title": "Slow over fast",
+                "text": "Fewer works, shown longer. Attention is the only thing a picture asks for."
+            },
+            {
+                "title": "Context over isolation",
+                "text": "A work beside its neighbours says more than a work alone. Installation views keep that conversation."
+            },
+            {
+                "title": "Presence over decoration",
+                "text": "Motion serves the work. Nothing moves unless it helps you look."
+            },
+            {
+                "title": "Respect for the work",
+                "text": "No effects laid over a picture, no captions that explain too much."
+            }
+        ]
+    },
+    "closing": {
+        "eyebrow": "Next",
+        "heading": "See the work, or *say hello.*",
+        "primary": {
+            "label": "View the collection",
+            "href": "/gallery"
+        },
+        "secondary": {
+            "label": "Get in touch",
+            "href": "/contact"
+        }
+    }
 }

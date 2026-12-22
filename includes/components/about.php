@@ -16,7 +16,7 @@ $stats = ($a['show_stats'] ?? true) !== false ? real_items($a['stats'] ?? []) : 
     </div>
 
     <div class="about__body">
-      <p class="eyebrow" data-reveal><?= e($a['eyebrow'] ?? '') ?></p>
+      <p class="eyebrow" data-reveal><?= e(numbered($a['eyebrow'] ?? '')) ?></p>
       <h2 class="display-md" id="about-title" data-split="words"><?= rich($a['heading'] ?? '') ?></h2>
       <?php foreach ((array) ($a['paragraphs'] ?? []) as $p): ?>
         <p class="about__p" data-reveal><?= e($p) ?></p>

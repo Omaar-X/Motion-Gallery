@@ -14,7 +14,7 @@ if ($items === []) {
   <div class="container">
     <header class="section-heading section-heading--split">
       <div>
-        <p class="eyebrow" data-reveal><?= e($data['eyebrow'] ?? '(03) Frames') ?></p>
+        <p class="eyebrow" data-reveal><?= e(numbered($data['eyebrow'] ?? '(03) Frames')) ?></p>
         <h2 class="section-heading__title display-md" id="frames-title" data-split="words"><?= rich($data['heading'] ?? 'Selected frames') ?></h2>
       </div>
       <p class="lede" data-reveal><?= e($data['intro'] ?? '') ?></p>

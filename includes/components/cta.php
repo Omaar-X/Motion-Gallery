@@ -11,7 +11,7 @@ $links = social_links($site);
 ?>
 <section class="cta section" id="contact" data-section="contact" aria-labelledby="cta-title">
   <div class="container cta__inner">
-    <p class="eyebrow" data-reveal><?= e($c['eyebrow'] ?? '') ?></p>
+    <p class="eyebrow" data-reveal><?= e(numbered($c['eyebrow'] ?? '')) ?></p>
     <h2 class="cta__title display-lg" id="cta-title" data-split="words"><?= rich($c['heading'] ?? '') ?></h2>
 
     <div class="cta__row">

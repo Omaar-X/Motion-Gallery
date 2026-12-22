@@ -44,7 +44,7 @@ foreach (page_sections($a['sections'] ?? [], ABOUT_SECTIONS) as $section):
   <section class="about-intro section" aria-labelledby="about-intro-title">
     <div class="container about-intro__grid">
       <div class="about-intro__text">
-        <p class="eyebrow" data-reveal><?= e($intro['label'] ?? '') ?></p>
+        <p class="eyebrow" data-reveal><?= e(numbered($intro['label'] ?? '')) ?></p>
         <h2 class="display-md" id="about-intro-title" data-split="words"><?= rich($intro['heading'] ?? '') ?></h2>
         <?php foreach ((array) ($intro['paragraphs'] ?? []) as $p): if (!is_string($p)) { continue; } ?>
           <p class="about-intro__p" data-reveal><?= e($p) ?></p>
@@ -129,7 +129,7 @@ foreach (page_sections($a['sections'] ?? [], ABOUT_SECTIONS) as $section):
     <div class="container">
       <header class="section-heading section-heading--split">
         <div>
-          <p class="eyebrow" data-reveal><?= e($phil['label'] ?? '') ?></p>
+          <p class="eyebrow" data-reveal><?= e(numbered($phil['label'] ?? '')) ?></p>
           <h2 class="display-md" id="philosophy-title" data-split="words"><?= rich($phil['heading'] ?? '') ?></h2>
         </div>
         <p class="lede" data-reveal><?= e($phil['intro'] ?? '') ?></p>

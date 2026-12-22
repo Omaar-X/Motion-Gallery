@@ -17,7 +17,7 @@
   isolation: isolate;
 }
 
-.hero__slides, .hero__shade, .hero__viewfinder { position: absolute; inset: 0; }
+.hero__slides, .hero__shade { position: absolute; inset: 0; }
 .hero__slides { z-index: 0; }
 
 .hero__slide { position: absolute; inset: 0; visibility: hidden; z-index: 0; }
@@ -47,30 +47,6 @@
     linear-gradient(to right, rgba(var(--shade-rgb), .55) 0%, transparent 60%);
 }
 
-/* Viewfinder overlay */
-.hero__viewfinder { z-index: 4; pointer-events: none; display: none; }
-@media (min-width: 900px) { .hero__viewfinder { display: block; } }
-.vf { position: absolute; width: 30px; height: 30px; border: 0 solid rgba(var(--fg-rgb), .55); }
-.vf--tl { top: calc(var(--header-h) + .4rem); left: calc(var(--gutter) * .45); border-width: 1px 0 0 1px; }
-.vf--tr { top: calc(var(--header-h) + .4rem); right: calc(var(--gutter) * .45); border-width: 1px 1px 0 0; }
-.vf--bl { bottom: calc(var(--gutter) * .45); left: calc(var(--gutter) * .45); border-width: 0 0 1px 1px; }
-.vf--br { bottom: calc(var(--gutter) * .45); right: calc(var(--gutter) * .45); border-width: 0 1px 1px 0; }
-.hero__rec {
-  position: absolute;
-  top: calc(var(--header-h) + 1.1rem);
-  right: calc(var(--gutter) * .45 + 3rem);
-  display: inline-flex;
-  align-items: center;
-  gap: .55rem;
-  font-family: var(--font-ui);
-  font-weight: var(--fw-medium);
-  font-size: var(--fs-2xs);
-  letter-spacing: var(--tracking-label);
-  text-transform: uppercase;
-  font-variant-numeric: tabular-nums lining-nums;
-  color: rgba(var(--fg-rgb), .8);
-}
-.hero__rec b { width: .55rem; height: .55rem; border-radius: 50%; background: var(--ember); animation: rec-blink 1.6s steps(2, jump-none) infinite; }
 @keyframes rec-blink { 50% { opacity: .15; } }
 
 /* Content */
@@ -83,12 +59,12 @@
   display: grid;
   gap: clamp(.8rem, 2vh, 1.6rem);
 }
-/* Hero title — Bodoni Moda (see .display-xl). The size is also capped by viewport height so two lines always fit. */
+/* Hero title — Playfair Display (see .display-xl). The size is also capped by viewport height so two lines always fit. */
 .hero__title {
   font-size: min(var(--fs-hero), 19vh);
   margin-left: -.035em;
 }
-/* Each line is a mask. Generous padding + negative margin = no clipping of Bodoni's hairline serifs,
+/* Each line is a mask. Generous padding + negative margin = no clipping of Playfair's hairline serifs,
    italic overhangs or descenders, while the layout box stays exactly as tall as the type. */
 .hero__title .line { display: block; overflow: hidden; padding: .14em .16em .22em .06em; margin: -.14em -.16em -.22em -.06em; }
 .hero__title .line__in { display: inline-block; }
@@ -328,7 +304,7 @@
     linear-gradient(var(--m), var(--m)) bottom right / 14px 1px no-repeat,
     linear-gradient(var(--m), var(--m)) bottom right / 1px 14px no-repeat;
 }
-.frame__figure:hover .ph { scale: 1.22; }
+@media (hover: hover) { .frame__figure:hover .ph { scale: 1.22; } }
 .frame__caption { display: flex; flex-wrap: wrap; align-items: baseline; gap: .2rem 1rem; }
 .frame__num { font-family: var(--font-ui); font-weight: var(--fw-medium); font-size: var(--fs-2xs); letter-spacing: var(--tracking-label); font-variant-numeric: tabular-nums lining-nums; color: var(--amber); }
 .frame__title { font-family: var(--font-heading); font-weight: var(--fw-semibold); font-size: var(--fs-title-sm); line-height: var(--lh-title); letter-spacing: var(--tracking-heading); }
@@ -449,3 +425,219 @@
 
 
 
+
+/* ======================================================================
+   POLISH (December 2026): rhythm, depth and warmth between the sections.
+   Alternating raised bands and soft amber light, so each section reads as its own room.
+   ====================================================================== */
+.statement, .about, .approach { position: relative; isolation: isolate; }
+.statement::before, .about::before {          /* drawn inside the section box, so it never widens the page (iOS 15 has no overflow: clip) */
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: radial-gradient(min(62vw, 780px) circle at 6% 32%, var(--glow), transparent 70%);
+  pointer-events: none;
+}
+.about::before { background: radial-gradient(min(62vw, 780px) circle at 10% 45%, var(--glow), transparent 70%); }
+
+/* Raised bands: the collection rail and the quotes sit on a slightly lighter surface */
+.collections { background: linear-gradient(180deg, var(--ink-850) 0%, var(--bg) 92%); border-top: 1px solid var(--line); }
+.quotes { background: var(--ink-850); border-block: 1px solid var(--line); }
+.quotes .quote { background: linear-gradient(160deg, rgba(var(--fg-rgb), .045), rgba(var(--bg-rgb), .55) 70%); }
+@media (hover: hover) { .quotes .quote:hover { transform: translateY(-4px); } }
+.feature { background: linear-gradient(180deg, var(--ink-850), var(--ink-900)); }
+
+/* Approach: the outlined numbers light up when their step is reached */
+.approach__num { transition: color var(--dur-2) var(--ease-out), -webkit-text-stroke-color var(--dur-2); }
+@media (hover: hover) {
+  .approach__item:hover .approach__num { color: rgba(var(--accent-rgb), .14); }
+  .approach__item:hover .approach__line { background: rgba(var(--accent-rgb), .6); }
+}
+.approach__line { transition: background-color var(--dur-2) var(--ease-out); }
+
+/* Selected frames: less empty space between the pictures */
+.frames__grid { row-gap: clamp(2.2rem, 5vw, 5rem); }
+@media (min-width: 900px) {
+  .frame--center { margin-top: clamp(1rem, 3vw, 3rem); }
+  .frame--end    { margin-top: clamp(1.5rem, 5vw, 5rem); }
+}
+
+/* Hero caption on phones: two lines instead of a cut-off title */
+@media (max-width: 599px) {
+  .hero__caption-title {
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    white-space: normal;
+    font-size: clamp(1.15rem, 1rem + 1.6vw, 1.4rem);
+    line-height: 1.15;
+  }
+}
+
+/* Statistics: a fine amber rule above each number */
+.about .stat, .about [data-count] { position: relative; }
+/* ==========================================================================
+   THE ART HOUSE — homepage
+   Dark opening · ivory collection and selected works · dark exhibition band.
+   Pictures fade into the ground with masks; hierarchy comes from size, weight and space, not ornament.
+   ========================================================================== */
+.page-home main { padding-top: calc(var(--header-h) + var(--safe-t)); }
+
+.ah-section { padding-block: clamp(3.5rem, 2.4rem + 4vw, 6.5rem); }
+.ah-section + .ah-section { padding-top: 0; }
+
+.ah-heading {
+  font-family: var(--font-heading);
+  font-weight: var(--fw-regular);
+  font-size: clamp(1.75rem, 1.35rem + 1.2vw, 2.5rem);
+  line-height: 1.15;
+  letter-spacing: -.008em;
+}
+.ah-heading em { color: var(--amber); }
+.ah-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: .75rem 3rem;
+  margin-bottom: clamp(1.5rem, 1rem + 1.5vw, 2.5rem);
+}
+.ah-head__intro { max-width: 36ch; font-size: var(--fs-sm); line-height: 1.6; color: var(--muted); }
+.ah-explore .ah-heading { margin-bottom: clamp(1.5rem, 1rem + 1.5vw, 2.5rem); }
+
+/* ---- opening ------------------------------------------------------------ */
+.ah-hero { position: relative; display: grid; background: var(--bg); overflow: hidden; isolation: isolate; }
+.ah-hero__media {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(to bottom, #000 45%, rgba(0, 0, 0, .6) 72%, transparent 100%);
+          mask-image: linear-gradient(to bottom, #000 45%, rgba(0, 0, 0, .6) 72%, transparent 100%);
+}
+.ah-hero__slide { position: absolute; inset: 0; margin: 0; opacity: 0; transition: opacity 1.6s var(--ease-soft); }
+.ah-hero__slide.is-active { opacity: 1; z-index: 1; }
+.ah-hero__slide .ph { position: absolute; inset: 0; background: var(--bg); }
+.ah-hero__slide .ph__img { filter: brightness(.88); transform: scale(1.03); transition: transform 10s var(--ease-soft); }
+.ah-hero__slide.is-active .ph__img { transform: scale(1); }
+
+.ah-hero__inner { position: relative; z-index: 2; display: grid; gap: 2rem; margin-top: -4.5rem; padding-bottom: clamp(3rem, 2rem + 4vw, 4.5rem); }
+.ah-hero__text { display: grid; justify-items: start; }
+.ah-hero__eyebrow { margin-bottom: 1.25rem; font-size: var(--fs-sm); color: var(--fg-soft); }
+.ah-hero__title {
+  font-family: var(--font-hero);
+  font-weight: var(--fw-regular);
+  font-size: clamp(2.5rem, 1.5rem + 3.2vw, 4.375rem);
+  line-height: 1.05;
+  letter-spacing: -.012em;
+  color: var(--fg);
+}
+.ah-hero__title .line { display: block; }
+.ah-hero__title em { color: var(--amber); }
+.ah-hero__lede { margin-top: 1.5rem; max-width: 34ch; font-size: var(--fs-md); line-height: 1.65; color: var(--fg-soft); }
+.ah-hero__actions { display: flex; flex-wrap: wrap; gap: 1rem 2rem; margin-top: 2.25rem; }
+.ah-hero__controls { display: flex; gap: 1.5rem; justify-self: end; }
+.ah-hero__controls button { padding: .5rem 0; font-size: var(--fs-xs); color: var(--muted); transition: color var(--dur-1); }
+.ah-hero__controls button:hover, .ah-hero__controls button:focus-visible { color: var(--fg); }
+
+@media (min-width: 900px) {
+  .ah-hero { min-height: clamp(480px, 40vw, 600px); }
+  .ah-hero__media {
+    position: absolute; inset: 0 0 0 auto; width: 62%; aspect-ratio: auto;
+    -webkit-mask-image: linear-gradient(to right, transparent 0%, transparent 4%, rgba(0, 0, 0, .22) 16%, rgba(0, 0, 0, .7) 32%, #000 50%);
+            mask-image: linear-gradient(to right, transparent 0%, transparent 4%, rgba(0, 0, 0, .22) 16%, rgba(0, 0, 0, .7) 32%, #000 50%);
+  }
+  .ah-hero__inner { margin-top: 0; min-height: inherit; grid-template-rows: 1fr auto; padding-block: clamp(3rem, 2rem + 3vw, 5rem) 1.5rem; }
+  .ah-hero__text { align-self: center; width: 40%; }
+  .ah-hero__controls { position: absolute; right: var(--gutter); bottom: 1.25rem; }
+}
+
+/* ---- the collection: two pictures, the first one wider ----------------- */
+.ah-explore__grid { display: grid; gap: 2.5rem clamp(1.25rem, 2.6vw, 2.75rem); }
+.ah-card { display: grid; align-content: start; min-width: 0; color: var(--fg); }
+.ah-card__media { position: relative; display: block; aspect-ratio: 3 / 2; overflow: hidden; background: var(--ink-800); }
+.ah-card__media .ph { position: absolute; inset: 0; }
+.ah-card__media .ph__img { transition: transform 1.4s var(--ease-out); }
+.ah-card:hover .ph__img, .ah-card:focus-visible .ph__img { transform: scale(1.03); }
+.ah-card__title {
+  margin-top: 1.1rem;
+  font-family: var(--font-heading);
+  font-size: clamp(1.25rem, 1.1rem + .45vw, 1.5625rem);
+  line-height: 1.2;
+  transition: color var(--dur-1);
+}
+.ah-card:hover .ah-card__title, .ah-card:focus-visible .ah-card__title { color: var(--amber); }
+.ah-card__text { margin-top: .35rem; max-width: 44ch; font-size: var(--fs-sm); line-height: 1.6; color: var(--muted); }
+@media (min-width: 768px) {
+  .ah-explore__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  /* 7 : 5 columns; the narrower picture is 15/14 so both pictures share one height (7 × 2/3 = 5 × 14/15). */
+  .ah-explore__grid[data-count="2"] { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); }
+  .ah-explore__grid[data-count="2"] .ah-card:nth-child(2) .ah-card__media { aspect-ratio: 15 / 14; }
+}
+
+/* ---- selected works ----------------------------------------------------- */
+.ah-works__grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(1.75rem, 1.2rem + 1.6vw, 2.75rem) clamp(.75rem, 1.6vw, 1.5rem); }
+.ah-work { display: flex; flex-direction: column; min-width: 0; }
+.ah-work__open { position: relative; display: block; flex: 1 1 auto; aspect-ratio: 4 / 3; overflow: hidden; background: var(--ink-800); }
+.ah-work__media, .ah-work__media .ph { position: absolute; inset: 0; }
+.ah-work__media .ph__img { transition: transform 1.4s var(--ease-out); }
+.ah-work__open:hover .ph__img, .ah-work__open:focus-visible .ph__img { transform: scale(1.03); }
+.ah-work__caption { padding-top: .75rem; font-size: var(--fs-sm); line-height: 1.4; color: var(--fg-soft); }
+
+/* six pictures — phones: a pair, a panorama, one wide, a pair */
+.ah-works__grid[data-count="6"] .ah-work:nth-child(1) .ah-work__open,
+.ah-works__grid[data-count="6"] .ah-work:nth-child(2) .ah-work__open { aspect-ratio: 3 / 4; }
+.ah-works__grid[data-count="6"] .ah-work:nth-child(3),
+.ah-works__grid[data-count="6"] .ah-work:nth-child(4) { grid-column: 1 / -1; }
+.ah-works__grid[data-count="6"] .ah-work:nth-child(3) .ah-work__open { aspect-ratio: 2 / 1; }
+.ah-works__grid[data-count="6"] .ah-work:nth-child(5) .ah-work__open,
+.ah-works__grid[data-count="6"] .ah-work:nth-child(6) .ah-work__open { aspect-ratio: 4 / 5; }
+
+/* wider screens, twelve columns: a tall picture beside a wide one · a panorama · three of one height (5 : 4 : 3).
+   The pictures without a ratio stretch to the height their row neighbour sets. */
+@media (min-width: 700px) {
+  .ah-works__grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .ah-works__grid[data-count="6"] { grid-template-columns: repeat(12, minmax(0, 1fr)); }
+  .ah-works__grid[data-count="6"] .ah-work:nth-child(n) .ah-work__open { aspect-ratio: auto; min-height: 0; }
+  .ah-works__grid[data-count="6"] .ah-work:nth-child(1) { grid-column: 1 / span 4; }
+  .ah-works__grid[data-count="6"] .ah-work:nth-child(2) { grid-column: 5 / span 8; }
+  .ah-works__grid[data-count="6"] .ah-work:nth-child(2) .ah-work__open { aspect-ratio: 3 / 2; }
+  .ah-works__grid[data-count="6"] .ah-work:nth-child(3) { grid-column: 1 / -1; }
+  .ah-works__grid[data-count="6"] .ah-work:nth-child(3) .ah-work__open { aspect-ratio: 16 / 5; }
+  .ah-works__grid[data-count="6"] .ah-work:nth-child(4) { grid-column: 1 / span 5; }
+  .ah-works__grid[data-count="6"] .ah-work:nth-child(4) .ah-work__open { aspect-ratio: 4 / 3; }
+  .ah-works__grid[data-count="6"] .ah-work:nth-child(5) { grid-column: 6 / span 4; }
+  .ah-works__grid[data-count="6"] .ah-work:nth-child(6) { grid-column: 10 / span 3; }
+}
+
+/* ---- exhibition band (dark) --------------------------------------------- */
+.ah-show { position: relative; display: grid; background: var(--bg); color: var(--fg); overflow: hidden; isolation: isolate; }
+.ah-show__media {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(to bottom, #000 45%, rgba(0, 0, 0, .6) 72%, transparent 100%);
+          mask-image: linear-gradient(to bottom, #000 45%, rgba(0, 0, 0, .6) 72%, transparent 100%);
+}
+.ah-show__media .ph { position: absolute; inset: 0; background: var(--bg); }
+.ah-show__media .ph__img { filter: brightness(.86); }
+.ah-show__inner { position: relative; z-index: 2; padding-block: .5rem clamp(3.5rem, 2.4rem + 4vw, 5rem); }
+.ah-show__text { display: grid; justify-items: start; }
+.ah-show__title { font-family: var(--font-heading); font-weight: var(--fw-regular); font-size: clamp(1.75rem, 1.35rem + 1.2vw, 2.5rem); line-height: 1.15; letter-spacing: -.008em; }
+.ah-show__title em { color: var(--amber); }
+.ah-show__lede { margin-top: 1rem; max-width: 38ch; font-size: var(--fs-md); line-height: 1.65; color: var(--fg-soft); }
+.ah-show__text > p:last-child:not(.ah-show__lede) { margin-top: 1.75rem; }
+@media (min-width: 900px) {
+  .ah-show { min-height: clamp(340px, 28vw, 420px); }
+  .ah-show__media {
+    position: absolute; inset: 0 0 0 auto; width: 62%; aspect-ratio: auto;
+    -webkit-mask-image: linear-gradient(to right, transparent 0%, transparent 4%, rgba(0, 0, 0, .22) 16%, rgba(0, 0, 0, .7) 32%, #000 50%);
+            mask-image: linear-gradient(to right, transparent 0%, transparent 4%, rgba(0, 0, 0, .22) 16%, rgba(0, 0, 0, .7) 32%, #000 50%);
+  }
+  .ah-show__inner { display: flex; align-items: center; padding-block: clamp(3rem, 2rem + 3vw, 4.5rem); }
+  .ah-show__text { width: 38%; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ah-hero__slide, .ah-hero__slide .ph__img, .ah-card__media .ph__img, .ah-work__media .ph__img { transition: none !important; transform: none !important; }
+}

@@ -23,7 +23,7 @@ if ($items === []) {
   <div class="collections__pin" data-pin>
     <div class="container collections__head">
       <div class="collections__heading">
-        <p class="eyebrow" data-reveal><?= e($rail['eyebrow'] ?? '(02) Work') ?></p>
+        <p class="eyebrow" data-reveal><?= e(numbered($rail['eyebrow'] ?? '(02) Work')) ?></p>
         <h2 class="display-md" id="collections-title" data-split="words"><?= rich($data['heading'] ?? 'Collections') ?></h2>
       </div>
       <div class="collections__aside">

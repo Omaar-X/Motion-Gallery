@@ -1,28 +1,33 @@
 /* ==========================================================================
-   MOTION GALLERY — design tokens
+   THE ART HOUSE — design tokens
    Single source of truth for colour, type, spacing, motion and layers.
    ========================================================================== */
 
 :root {
-  /* ---- Colour: warm ink + bone, one amber accent --------------------- */
-  --ink-950: #070605;
-  --ink-900: #0b0a09;
-  --ink-850: #110f0d;
-  --ink-800: #181512;
-  --ink-700: #241f1a;
-  --ink-600: #363029;
+  /* ---- Colour: warm ivory + deep charcoal, champagne-gold accents ----
+     Luxury editorial palette (December 2026). The two scales keep their roles, so every rule still works:
+       --ink-*  = surfaces   (950 the brightest ivory … 600 the deepest shade)
+       --bone-* = ink / text (50 the strongest … 700 the faintest)
+     Dark areas (header, hero, featured exhibition, footer, viewer, text over pictures) get the dark values below.
+     Champagne gold #b69a72 is only 2.3:1 on ivory, so on light grounds the accent is a deeper gold that stays legible. */
+  --ink-950: #fbf5ee;
+  --ink-900: #f7ede3;             /* primary ivory */
+  --ink-850: #f1e6da;             /* soft ivory band */
+  --ink-800: #e7dacb;
+  --ink-700: #d6c6b2;
+  --ink-600: #bba78f;
 
-  --bone-50:  #faf7f1;
-  --bone-100: #f3eee4;
-  --bone-300: #cdc5b5;
-  --bone-500: #8f8778;
-  --bone-700: #5b554a;
+  --bone-50:  #171310;
+  --bone-100: #24201c;            /* primary text on light */
+  --bone-300: #4a4239;
+  --bone-500: #6b6052;            /* secondary text on light, 5.3:1 */
+  --bone-700: #a49a8c;
 
-  --amber:      #d9a65a;
-  --amber-soft: #e8c489;
-  --ember:      #e2673a;
+  --amber:      #7e6541;          /* gold for small text on ivory, 4.8:1 */
+  --amber-soft: #94784f;          /* gold for large headings on ivory */
+  --ember:      #a8572f;
 
-  --bg-rgb: 11, 10, 9;  --shade-rgb: 7, 6, 5;  --fg-rgb: 243, 238, 228;  --accent-rgb: 217, 166, 90;      /* the same colours, for rgba() */
+  --bg-rgb: 247, 237, 227;  --shade-rgb: 251, 245, 238;  --fg-rgb: 36, 32, 28;  --accent-rgb: 182, 154, 114;      /* the same colours, for rgba() */
 
   --bg:          var(--ink-900);
   --bg-raised:   var(--ink-850);
@@ -30,55 +35,55 @@
   --fg-soft:     var(--bone-300);
   --muted:       var(--bone-500);
   --accent:      var(--amber);
-  --line:        rgba(var(--fg-rgb), .12);
-  --line-strong: rgba(var(--fg-rgb), .26);
-  --focus:       var(--amber-soft);
-
+  --line:        rgba(var(--fg-rgb), .14);
+  --line-strong: rgba(var(--fg-rgb), .3);
+  --focus:       var(--amber);
+  --glow:        rgba(var(--accent-rgb), .08);
+  --shadow-soft: 0 1px 2px rgba(40, 30, 18, .05), 0 18px 40px -24px rgba(40, 30, 18, .25);
   /* ---- Typography ----------------------------------------------------
-     Roles (luxury editorial hierarchy):
-       logo + hero ......... Bodoni Moda (500 logo · 400 hero, amber accents)
-       section headings .... Cormorant Garamond SemiBold (600, amber accents)
-       nav · body · UI ..... DM Sans (500 nav/buttons/labels · 400 body)          */
-  --font-logo:    "Bodoni Moda", "Bodoni Moda Fallback", "Didot", "Bodoni 72", "Times New Roman", serif;
+     Roles (luxury editorial hierarchy), all upright:
+       logo · hero · headings · titles ... Playfair Display 400
+       nav · body · buttons · labels ..... Inter (500 nav/buttons/labels · 400 body)   */
+  --font-logo:    "Playfair Display", "Playfair Display Fallback", "Georgia", "Times New Roman", serif;
   --font-hero:    var(--font-logo);
-  --font-heading: "Cormorant Garamond", "Cormorant Garamond Fallback", "Garamond", "Times New Roman", serif;
-  --font-body:    "DM Sans", "DM Sans Fallback", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  --font-heading: var(--font-logo);
+  --font-body:    "Inter", "Inter Fallback", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
   --font-ui:      var(--font-body);
 
   --fw-regular: 400;
   --fw-medium: 500;
-  --fw-semibold: 600;
+  --fw-semibold: 400;          /* headings stay at Regular 400: editorial, never heavy */
 
-  /* Body / UI sizes */
-  --fs-2xs: clamp(.64rem, .62rem + .08vw, .7rem);
-  --fs-xs:  clamp(.7rem, .68rem + .1vw, .76rem);
-  --fs-sm:  clamp(.84rem, .82rem + .12vw, .92rem);
-  --fs-md:  clamp(1rem, .97rem + .14vw, 1.0625rem);
-  --fs-lg:  clamp(1.05rem, .98rem + .4vw, 1.3rem);          /* lede paragraphs (DM Sans) */
+  /* Body / UI sizes (reference viewport 1440 × 900): labels 10–11px, nav 12–13px, body 14px mobile → 16px desktop. */
+  --fs-2xs: clamp(.625rem, .6rem + .08vw, .6875rem);         /* 10–11px  caps labels, image labels */
+  --fs-xs:  clamp(.6875rem, .66rem + .12vw, .8125rem);       /* 11–13px  nav, buttons, footer */
+  --fs-sm:  clamp(.8125rem, .79rem + .08vw, .875rem);        /* 13–14px  secondary text */
+  --fs-md:  clamp(.875rem, .82rem + .22vw, 1rem);            /* 14–16px  body */
+  --fs-lg:  clamp(1rem, .95rem + .25vw, 1.1875rem);          /* 16–19px  ledes */
 
-  /* Serif sizes. Cormorant has a small x-height, so its scale runs ~12% larger than a neutral serif. */
-  --fs-title:  clamp(1.7rem, 1.35rem + 1.3vw, 2.5rem);      /* card / caption / quote titles */
-  --fs-title-sm: clamp(1.4rem, 1.2rem + .8vw, 1.9rem);
+  /* Serif sizes */
+  --fs-title:    clamp(1.375rem, 1.1rem + .75vw, 1.875rem);  /* 22–30px  subheadings */
+  --fs-title-sm: clamp(1.25rem, 1.12rem + .35vw, 1.5625rem); /* 20–25px  gallery / card titles */
 
-  --fs-display-sm: clamp(2.2rem, 1.3rem + 3.2vw, 4.2rem);
-  --fs-display-md: clamp(2.7rem, 1.3rem + 4.8vw, 5.9rem);
-  --fs-display-lg: clamp(3rem, 1.2rem + 6.4vw, 8rem);
-  --fs-hero:       clamp(3.5rem, 1rem + 9.2vw, 11rem);       /* Bodoni Moda hero */
-  --fs-page:       clamp(3.1rem, 1rem + 8.2vw, 10rem);       /* Bodoni Moda inner-page titles */
+  --fs-display-sm: clamp(1.875rem, 1.3rem + 1.6vw, 2.75rem);  /* 30–44px  section headings */
+  --fs-display-md: clamp(2.125rem, 1.35rem + 2.3vw, 3.5rem);
+  --fs-display-lg: clamp(2.375rem, 1.3rem + 3.3vw, 4.5rem);
+  --fs-hero:       clamp(2.5rem, 1.6rem + 3.4vw, 4.75rem);    /* 40px mobile → 68–76px desktop */
+  --fs-page:       clamp(2.25rem, 1.5rem + 2.6vw, 3.75rem);   /* inner-page titles: 36px → 60px */
 
   /* Line heights */
-  --lh-hero:    1;
-  --lh-heading: 1.04;
-  --lh-title:   1.12;
-  --lh-body:    1.72;
+  --lh-hero:    1.04;
+  --lh-heading: 1.1;
+  --lh-title:   1.2;
+  --lh-body:    1.65;
 
   /* Tracking */
-  --tracking-logo:    .34em;
-  --tracking-hero:    -.028em;
-  --tracking-heading: -.012em;
-  --tracking-nav:     .17em;
+  --tracking-logo:    .02em;
+  --tracking-hero:    -.006em;
+  --tracking-heading: -.004em;
+  --tracking-nav:     .125em;   /* 1.5px at 12px */
   --tracking-label:   .2em;
-  --tracking-caps:    .24em;
+  --tracking-caps:    .22em;
 
   /* ---- Spacing (8-pt-ish scale) -------------------------------------- */
   --space-1: .25rem;
@@ -90,16 +95,16 @@
   --space-7: 3rem;
   --space-8: 4.5rem;
   --space-9: 7rem;
-  --space-10: clamp(5rem, 4rem + 7vw, 11rem);
+  --space-10: clamp(3rem, 2.3rem + 2.6vw, 4.5rem);      /* section padding 48–64px (+ a little on very wide screens) */
 
-  --gutter:    clamp(1.25rem, .6rem + 3.4vw, 3.75rem);
-  --container: 1560px;
-  --header-h:  clamp(68px, 5vw + 38px, 92px);
+  --gutter:    clamp(1.25rem, .5rem + 3vw, 3.25rem);    /* 20px mobile → 40–52px desktop */
+  --container: 1440px;
+  --header-h:  clamp(60px, 1vw + 52px, 70px);
 
   /* ---- Shape ---------------------------------------------------------- */
   --radius-xs: 2px;
   --radius-sm: 4px;
-  --radius-md: 10px;
+  --radius-md: 3px;
   --radius-pill: 999px;
 
   /* ---- Motion --------------------------------------------------------- */
@@ -122,3 +127,36 @@
   --z-preloader: 100;
 }
 
+/* ---- Dark tone: deep charcoal with champagne gold -------------------------
+   Any element with class "tone-dark", plus the header and mobile menu, the hero, the featured exhibition, the
+   "Now showing" band, the footer, the viewer and text laid over pictures. */
+.tone-dark, .site-header, .mobile-menu, .hero, .ah-hero, .ah-show, .feature, .site-footer, .viewer, .about-band, .gallery-item__view {
+  color-scheme: dark;
+  --ink-950: #0c0a09;
+  --ink-900: #12100e;             /* primary dark */
+  --ink-850: #1a1714;             /* secondary dark */
+  --ink-800: #221e1a;
+  --ink-700: #2e2823;
+  --ink-600: #4a4036;
+  --bone-50:  #fbf7f0;
+  --bone-100: #f5f0e8;            /* text on dark */
+  --bone-300: #cfc6b8;
+  --bone-500: #a49a8c;            /* secondary text, 6.8:1 */
+  --bone-700: #7a7062;
+  --amber:      #b69a72;          /* champagne gold, 7.1:1 */
+  --amber-soft: #c9b08a;
+  --ember:      #c9784f;
+  --bg-rgb: 18, 16, 14;  --shade-rgb: 12, 10, 9;  --fg-rgb: 245, 240, 232;  --accent-rgb: 182, 154, 114;
+  --bg:          var(--ink-900);
+  --bg-raised:   var(--ink-850);
+  --fg:          var(--bone-100);
+  --fg-soft:     var(--bone-300);
+  --muted:       var(--bone-500);
+  --accent:      var(--amber);
+  --line:        rgba(var(--fg-rgb), .12);
+  --line-strong: #655744;         /* divider / border */
+  --focus:       var(--amber-soft);
+  --glow:        rgba(var(--accent-rgb), .08);
+  --btn-bg: var(--amber);  --btn-fg: var(--ink-900);
+  color: var(--fg);
+}

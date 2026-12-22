@@ -11,8 +11,8 @@ final class Settings
 {
     public const DEFAULTS = [
         'appearance' => [
-            'primary' => '#d9a65a', 'accent' => '#d9a65a', 'background' => '#0b0a09', 'text' => '#f3eee4',
-            'font_hero' => 'bodoni', 'font_heading' => 'cormorant', 'font_body' => 'dmsans',
+            'primary' => '#7e6541', 'accent' => '#7e6541', 'background' => '#f7ede3', 'text' => '#24201c',
+            'font_hero' => 'playfair', 'font_heading' => 'playfair', 'font_body' => 'inter',
             'logo_scale' => 100, 'gallery_gap' => 'default', 'columns_desktop' => 'default', 'columns_mobile' => 'default',
         ],
         'motion' => [
@@ -27,14 +27,13 @@ final class Settings
 
     /** Fonts that are installed in assets/fonts. key => [name shown in the admin panel, CSS stack] */
     public const FONTS = [
-        'bodoni'    => ['Bodoni Moda', '"Bodoni Moda", "Bodoni Moda Fallback", "Didot", "Bodoni 72", "Times New Roman", serif'],
-        'cormorant' => ['Cormorant Garamond', '"Cormorant Garamond", "Cormorant Garamond Fallback", "Garamond", "Times New Roman", serif'],
-        'dmsans'    => ['DM Sans', '"DM Sans", "DM Sans Fallback", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif'],
+        'playfair' => ['Playfair Display', '"Playfair Display", "Playfair Display Fallback", "Georgia", "Times New Roman", serif'],
+        'inter'    => ['Inter', '"Inter", "Inter Fallback", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif'],
     ];
 
     private const GAPS = ['tight' => ['clamp(.4rem, .8vw, .8rem)', 'clamp(.7rem, 1.4vw, 1.2rem)'], 'wide' => ['clamp(1.6rem, 3.6vw, 3.6rem)', 'clamp(2.4rem, 5vw, 4.6rem)']];
-    private const INKS  = ['950' => '#070605', '900' => '#0b0a09', '850' => '#110f0d', '800' => '#181512', '700' => '#241f1a', '600' => '#363029'];
-    private const BONES = ['50' => '#faf7f1', '100' => '#f3eee4', '300' => '#cdc5b5', '500' => '#8f8778', '700' => '#5b554a'];
+    private const INKS  = ['950' => '#fbf5ee', '900' => '#f7ede3', '850' => '#f1e6da', '800' => '#e7dacb', '700' => '#d6c6b2', '600' => '#bba78f'];   // = tokens.css (paper)
+    private const BONES = ['50' => '#171310', '100' => '#24201c', '300' => '#4a4239', '500' => '#6b6052', '700' => '#a49a8c'];   // = tokens.css (ink)
 
     /** @return array<string,mixed> */
     public static function group(string $group): array
@@ -59,7 +58,7 @@ final class Settings
         [$accent, $primary, $bg, $text] = [$hex('accent'), $hex('primary'), $hex('background'), $hex('text')];
         if ($accent !== $d['accent']) {
             $css['--amber']      = $accent;
-            $css['--amber-soft'] = self::shift('#e8c489', $d['accent'], $accent);
+            $css['--amber-soft'] = self::shift('#94784f', $d['accent'], $accent);
             $css['--accent-rgb'] = implode(', ', self::rgb($accent));
         }
         if ($primary !== $accent) {

@@ -21,7 +21,7 @@ $rhythm = [['lg', 'start'], ['md', 'end'], ['wide', 'center'], ['sm', 'start'], 
   <div class="container">
     <header class="section-heading section-heading--split">
       <div>
-        <?php if (!empty($f['eyebrow'])): ?><p class="eyebrow" data-reveal><?= e($f['eyebrow']) ?></p><?php endif; ?>
+        <?php if (!empty($f['eyebrow'])): ?><p class="eyebrow" data-reveal><?= e(numbered($f['eyebrow'])) ?></p><?php endif; ?>
         <h2 class="section-heading__title display-md" id="featured-title" data-split="words"><?= rich(($f['heading'] ?? '') ?: 'Featured *images*') ?></h2>
       </div>
       <?php if (!empty($f['intro'])): ?><p class="lede" data-reveal><?= e($f['intro']) ?></p><?php endif; ?>

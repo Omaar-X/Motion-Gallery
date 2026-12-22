@@ -1,6 +1,6 @@
 <?php
 /**
- * MOTION GALLERY — homepage.
+ * THE ART HOUSE — homepage.
  * All copy lives in /data/*.json; this file only composes components.
  */
 declare(strict_types=1);
@@ -8,11 +8,11 @@ declare(strict_types=1);
 require __DIR__ . '/includes/bootstrap.php';
 
 $page = [
-    'title'      => '',                       // empty => "Motion Gallery — Light, in motion."
+    'title'      => '',                       // empty => website name and tagline
     'path'       => '/',
     'body_class' => 'page-home',
     'intro'      => true,                     // play the preloader once per session
-    'styles'     => ['home.css'],
+    'styles'     => home_works() !== [] ? ['home.css', 'viewer.css'] : ['home.css'],
 ];
 $page = seo_page($page, (array) Content::get('home.seo', []));
 
@@ -28,9 +28,6 @@ component('header', ['active' => 'home']);
 <main id="main">
 <?php
 component('hero');
-if (!in_array('statement', $sections, true)) {
-    echo '<span id="intro"></span>';           // target of the hero's "Scroll" link
-}
 foreach ($sections as $section) {
     component($section);
 }
@@ -38,4 +35,7 @@ foreach ($sections as $section) {
 </main>
 <?php
 component('footer');
+if (home_works() !== [] && in_array('works', $sections, true)) {
+    component('viewer', ['images' => home_works(), 'home' => url('/'), 'title' => (string) ($page['title'] ?? '')]);
+}
 include MG_ROOT . '/includes/partials/foot.php';

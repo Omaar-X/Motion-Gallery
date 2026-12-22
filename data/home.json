@@ -133,5 +133,112 @@
         "button": {
             "label": "Start a conversation"
         }
-    }
+    },
+    "explore": {
+        "heading": "The collection",
+        "cards": [
+            {
+                "title": "Painting and sculpture",
+                "text": "Canvases and framed works along the main walls, and a sculpture in the window.",
+                "href": "/gallery?category=paintings",
+                "image": "uploads/media/art-1-0d0e90c8c9-large.webp",
+                "focus": "40% 55%",
+                "alt": "A wall of colourful framed paintings"
+            },
+            {
+                "title": "Works on paper",
+                "text": "Drawings, ink studies and watercolours, hung close together.",
+                "href": "/gallery?category=works-on-paper",
+                "image": "uploads/media/pic-7-9fd6c553a0-large.webp",
+                "focus": "55% 40%",
+                "alt": "Framed ink drawings and prints beside a small seating corner"
+            }
+        ]
+    },
+    "works": {
+        "heading": "Selected works",
+        "ids": [
+            "ah-08",
+            "ah-06",
+            "ah-09",
+            "ah-07",
+            "ah-04",
+            "ah-05"
+        ],
+        "labels": [],
+        "focus": {
+            "ah-08": "40% 70%",
+            "ah-06": "50% 45%",
+            "ah-09": "40% 50%",
+            "ah-07": "86% 55%",
+            "ah-04": "14% 55%",
+            "ah-05": "84% 45%"
+        },
+        "intro": "Six views from the collection. Select one to see it full screen, with its notes."
+    },
+    "exhibition": {
+        "heading": "In the main hall",
+        "text": "Painting, drawing and sculpture share one long room, hung close enough to be read side by side.",
+        "cta": {
+            "label": "Walk through the collection",
+            "href": "/gallery"
+        },
+        "image": "uploads/media/art-pic-3-f229f8036e-large.webp",
+        "focus": "55% 50%",
+        "alt": "Panorama of the exhibition hall, from the painting wall to the seating area"
+    },
+    "sections": [
+        {
+            "key": "explore",
+            "visible": true
+        },
+        {
+            "key": "works",
+            "visible": true
+        },
+        {
+            "key": "exhibition",
+            "visible": true
+        },
+        {
+            "key": "marquee",
+            "visible": false
+        },
+        {
+            "key": "statement",
+            "visible": false
+        },
+        {
+            "key": "collections",
+            "visible": false
+        },
+        {
+            "key": "featured",
+            "visible": false
+        },
+        {
+            "key": "frames",
+            "visible": false
+        },
+        {
+            "key": "feature",
+            "visible": false
+        },
+        {
+            "key": "approach",
+            "visible": false
+        },
+        {
+            "key": "about",
+            "visible": false
+        },
+        {
+            "key": "quotes",
+            "visible": false
+        },
+        {
+            "key": "cta",
+            "visible": false
+        }
+    ]
 }

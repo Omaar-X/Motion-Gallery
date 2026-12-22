@@ -1,8 +1,8 @@
 /* ==========================================================================
    MOTION GALLERY — inner pages (Phase 02)
    Page titles · Gallery · Collections showcase · Single collection · About · Contact
-   Typography follows the system: Bodoni Moda (page titles, numerals), Cormorant Garamond
-   SemiBold (headings), DM Sans (body, labels, navigation).
+   Typography follows the system: Playfair Display (page titles, numerals), Playfair Display
+   SemiBold (headings), Inter (body, labels, navigation).
    ========================================================================== */
 
 /* ---------------------------------------------------------------------- Page head */
@@ -586,3 +586,29 @@
 .list-filter-empty { padding-block: 1rem 3rem; color: var(--fg-soft); }
 .showcase-item[hidden], .gallery-empty__clear[hidden], .list-filter-empty[hidden], .search-page [hidden] { display: none !important; }
 .gallery-count { white-space: nowrap; }
+
+/* ==========================================================================
+   THE ART HOUSE — inner pages, with restraint
+   The page name is already in the navigation, so the small line above each page title goes. Outline numerals, index
+   numbers, corner marks, the circular "View" badge and dot separators are removed; labels use sentence case.
+   ========================================================================== */
+.page-head__eyebrow { display: none; }
+.page-head__meta,
+.gallery-count,
+.gallery-item__meta,
+.showcase-item__count,
+.figcap,
+.channel__label,
+.search-group__title { font-weight: var(--fw-regular); letter-spacing: .01em; text-transform: none; font-size: var(--fs-xs); }
+.page-head__meta li + li::before { display: none; }
+.chip, .view-switch__btn { font-weight: var(--fw-regular); letter-spacing: .01em; text-transform: none; font-size: var(--fs-xs); }
+
+.showcase-item__num, .story-row__num, .principle__num, .gallery-item__num { display: none; }
+.showcase-item__frame::after { content: none; }
+.gallery-item__view { display: none; }
+/* Filters read as a quiet list of words; the chosen one is simply darker and underlined. */
+.chip { padding: .45rem 0; border: 0; border-radius: 0; margin-right: 1rem; }
+.chip::before { display: none; }
+.chip:hover { color: var(--fg); }
+.chip.is-active { color: var(--fg); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .35em; }
+.chip.is-active sup { color: var(--muted); }

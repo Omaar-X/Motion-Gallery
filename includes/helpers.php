@@ -26,6 +26,15 @@ function rich(mixed $text): string
     return (string) preg_replace('/\*([^*\n]+)\*/u', '<em>$1</em>', $safe);
 }
 
+/**
+ * Section labels: a leading counter like "(03) " is left out, so a label written as "(03) About" shows as "About".
+ * (The numbered labels read as a template; the owner asked for plain labels.)
+ */
+function numbered(mixed $label): string
+{
+    return (string) preg_replace('/^\(\d{1,3}\)\s*/', '', (string) $label);
+}
+
 /** Plain-text version of rich() (asterisks removed) for <title>, aria-label etc. */
 function plain(mixed $text): string
 {
@@ -319,7 +328,36 @@ function image_versions(mixed $path): array
 }
 
 /** Homepage sections below the hero, in their default order. key (= component) => visible by default */
-const HOME_SECTIONS = ['marquee' => true, 'statement' => true, 'collections' => true, 'featured' => true, 'frames' => true, 'feature' => true, 'approach' => true, 'about' => true, 'quotes' => true, 'cta' => true];
+const HOME_SECTIONS = ['explore' => true, 'works' => true, 'exhibition' => true, 'marquee' => false, 'statement' => false, 'collections' => false, 'featured' => false, 'frames' => false, 'feature' => false, 'approach' => false, 'about' => false, 'quotes' => false, 'cta' => false];
+/**
+ * Homepage "Selected Works": the chosen published gallery images that have a real picture, in the chosen order, each with
+ * its small label (home.json › works.labels, else the gallery category) and crop point (works.focus). The same list feeds
+ * the fullscreen viewer of the homepage, so data-index always matches.
+ *
+ * @return list<array<string,mixed>>
+ */
+function home_works(): array
+{
+    static $out = null;
+    if ($out !== null) {
+        return $out;
+    }
+    $w      = (array) Content::get('home.works', []);
+    $labels = array_values((array) ($w['labels'] ?? []));
+    $focus  = (array) ($w['focus'] ?? []);
+    $out    = [];
+    foreach (array_values((array) ($w['ids'] ?? [])) as $n => $id) {
+        $img = Catalog::find($id);
+        if ($img === null || image_versions($img['image']) === [] && Catalog::sources($img) === []) {
+            continue;
+        }
+        $img['label'] = trim((string) ($labels[$n] ?? '')) ?: (string) $img['title'];
+        $img['focus'] = (string) ($focus[$img['id']] ?? '');
+        $out[] = $img;
+    }
+    return $out;
+}
+
 /** About page sections below the page title. The ones without content are simply not printed. */
 const ABOUT_SECTIONS = ['introduction' => true, 'band' => true, 'story' => true, 'purpose' => true, 'philosophy' => true, 'quotes' => true, 'closing' => true];
 
@@ -473,36 +511,39 @@ function viewer_page(array $page, array $image): array
     ]), $image['seo'] ?? []);
 }
 
-/** Inline SVG icon (stroke style, inherits currentColor). */
+/**
+ * Inline SVG icon, drawn for this site ("engraver's line": 1.3 px strokes, square ends, arrow heads drawn like a pen stroke).
+ * Inherits currentColor.
+ */
 function icon(string $name, string $class = 'icon'): string
 {
     static $paths = [
-        'arrow-right'    => '<path d="M4 12h16M14 6l6 6-6 6"/>',
-        'arrow-left'     => '<path d="M20 12H4M10 6l-6 6 6 6"/>',
-        'arrow-up-right' => '<path d="M7 17 17 7M8 7h9v9"/>',
-        'arrow-down'     => '<path d="M12 4v16M6 14l6 6 6-6"/>',
-        'arrow-up'       => '<path d="M12 20V4M6 10l6-6 6 6"/>',
-        'search'         => '<circle cx="10.8" cy="10.8" r="6.3"/><path d="m15.5 15.5 5 5"/>',
+        'arrow-right'    => '<path d="M2.5 12h18.2M14.6 6.3c1.5 2.6 3.6 4.7 6.3 5.7-2.7 1-4.8 3.1-6.3 5.7"/>',
+        'arrow-left'     => '<path d="M21.5 12H3.3M9.4 6.3C7.9 8.9 5.8 11 3.1 12c2.7 1 4.8 3.1 6.3 5.7"/>',
+        'arrow-up-right' => '<path d="M5 19 18.3 5.7M10.2 5.4c2.9.6 5.6.7 8.3.1-.6 2.7-.5 5.4.1 8.3"/>',
+        'arrow-down'     => '<path d="M12 2.5v18.2M6.3 14.6c2.6 1.5 4.7 3.6 5.7 6.3 1-2.7 3.1-4.8 5.7-6.3"/>',
+        'arrow-up'       => '<path d="M12 21.5V3.3M6.3 9.4C8.9 7.9 11 5.8 12 3.1c1 2.7 3.1 4.8 5.7 6.3"/>',
+        'search'         => '<circle cx="10.2" cy="10.2" r="6.4"/><path d="M6.9 8.6a3.6 3.6 0 0 1 2.5-2.3M14.9 14.9l6 6"/>',
         // fullscreen viewer
-        'close'      => '<path d="M6 6l12 12M18 6 6 18"/>',
-        'plus'       => '<path d="M12 6v12M6 12h12"/>',
-        'minus'      => '<path d="M6 12h12"/>',
-        'zoom'       => '<circle cx="11" cy="11" r="6"/><path d="m20 20-4.6-4.6M11 8.6v4.8M8.6 11h4.8"/>',
-        'play'       => '<path d="M8.5 5.5v13l10-6.5z"/>',
-        'pause'      => '<path d="M9 6v12M15 6v12"/>',
-        'loop'       => '<path d="M17 3.5 20 6.5l-3 3M4 11.5v-1a4 4 0 0 1 4-4h12M7 20.5l-3-3 3-3M20 12.5v1a4 4 0 0 1-4 4H4"/>',
-        'info'       => '<circle cx="12" cy="12" r="8"/><path d="M12 11v5M12 8v.01"/>',
-        'share'      => '<path d="M12 15V4M8 7.5 12 3.5l4 4M6 11v8.5h12V11"/>',
+        'close'      => '<path d="M5.2 5.2l13.6 13.6M18.8 5.2 5.2 18.8"/>',
+        'plus'       => '<path d="M12 5.5v13M5.5 12h13"/>',
+        'minus'      => '<path d="M5.5 12h13"/>',
+        'zoom'       => '<circle cx="10.5" cy="10.5" r="6.4"/><path d="M15.2 15.2l5.6 5.6M10.5 7.8v5.4M7.8 10.5h5.4"/>',
+        'play'       => '<path d="M8 5.2v13.6L19 12z"/>',
+        'pause'      => '<path d="M8.6 5.5v13M15.4 5.5v13"/>',
+        'loop'       => '<path d="M4.2 12a7.8 7.8 0 0 1 13.4-5.4M19.8 12a7.8 7.8 0 0 1-13.4 5.4M14.6 6.4c1.2.4 2.2.4 3.4.1.2-1.2.1-2.3-.3-3.4M9.4 17.6c-1.2-.4-2.2-.4-3.4-.1-.2 1.2-.1 2.3.3 3.4"/>',
+        'info'       => '<circle cx="12" cy="12" r="8.6"/><path d="M12 10.4v6.1M10.3 16.5h3.4M10.6 10.4H12M12 7.2v.6"/>',
+        'share'      => '<path d="M12 15.5V3.6M8.2 7.3c1.6-.8 2.9-2 3.8-3.7.9 1.7 2.2 2.9 3.8 3.7M6 10.5v9.5h12v-9.5"/>',
         'link'       => '<path d="M10 14a4 4 0 0 0 5.7 0l2.8-2.8a4 4 0 0 0-5.7-5.7L11.6 6.7M14 10a4 4 0 0 0-5.7 0l-2.8 2.8a4 4 0 0 0 5.7 5.7l1.2-1.2"/>',
-        'fullscreen' => '<path d="M4.5 9V4.5H9M15 4.5h4.5V9M19.5 15v4.5H15M9 19.5H4.5V15"/>',
-        'eye-off'    => '<path d="M4 4l16 16M9.9 6.2A8.6 8.6 0 0 1 12 6c5 0 8.5 6 8.5 6a15 15 0 0 1-2.6 3.1M6.4 8A15.500 15.500 0 0 0 3.500 12S7 18 12 18a8 8 0 0 0 3.400-.8M10 10a2.900 2.900 0 0 0 4 4"/>',
-        'film'       => '<path d="M3.500 7.500h4v9h-4zM10 5.500h4v13h-4zM16.500 7.500h4v9h-4z"/>',
+        'fullscreen' => '<path d="M4 9.5V4h5.5M14.5 4H20v5.5M20 14.5V20h-5.5M9.5 20H4v-5.5"/>',
+        'eye-off'    => '<path d="M4 4l16 16M9.9 6.2A8.6 8.6 0 0 1 12 6c5 0 8.5 6 8.5 6a15 15 0 0 1-2.6 3.1M6.4 8A15.5 15.5 0 0 0 3.5 12S7 18 12 18a8 8 0 0 0 3.4-.8M10 10a2.9 2.9 0 0 0 4 4"/>',
+        'film'       => '<path d="M3.5 5.5h17v13h-17zM3.5 9h17M3.5 15h17M7.3 5.5V9M12 5.5V9M16.7 5.5V9M7.3 15v3.5M12 15v3.5M16.7 15v3.5"/>',
     ];
     if (!isset($paths[$name])) {
         return '';
     }
     return '<svg class="' . e($class) . '" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor"'
-        . ' stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">'
+        . ' stroke-width="1.3" stroke-linecap="butt" stroke-linejoin="miter" aria-hidden="true" focusable="false">'
         . $paths[$name] . '</svg>';
 }
 

@@ -19,6 +19,7 @@ uploads/*
 /router.php
 /config/local.example.php
 /*.md
+!/README.md
 .env*
 *.zip
 *.bak
@@ -27,3 +28,5 @@ node_modules/
 .DS_Store
 Thumbs.db
 *.log
+# the owner's original photographs (the site uses the Media Library copies)
+/Images/

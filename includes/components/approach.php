@@ -11,7 +11,7 @@ $steps = real_items($a['steps'] ?? []);
   <div class="container">
     <header class="section-heading section-heading--split">
       <div>
-        <p class="eyebrow" data-reveal><?= e($a['eyebrow'] ?? '(04) Approach') ?></p>
+        <p class="eyebrow" data-reveal><?= e(numbered($a['eyebrow'] ?? '(04) Approach')) ?></p>
         <h2 class="section-heading__title display-md" id="approach-title" data-split="words"><?= rich($a['heading'] ?? 'Approach') ?></h2>
       </div>
       <p class="lede" data-reveal><?= e($a['intro'] ?? '') ?></p>

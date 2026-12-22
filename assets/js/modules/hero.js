@@ -22,7 +22,6 @@ export function initHero({ reduced = false } = {}) {
     meta: qs('[data-caption-meta]', root),
     button: qs('[data-caption-button]', root),
     link: qs('[data-caption-link]', root),
-    timecode: qs('[data-timecode]', root),
     prev: qs('[data-hero-prev]', root),
     next: qs('[data-hero-next]', root),
     bar: qs('.hero__bar', root),
@@ -134,17 +133,6 @@ export function initHero({ reduced = false } = {}) {
     requestAnimationFrame(tick);
   };
   if (autoplay) requestAnimationFrame(tick);
-
-  /* ---- viewfinder timecode ------------------------------------------- */
-  if (ui.timecode && !reduced) {
-    const t0 = Date.now();
-    const render = () => {
-      const s = Math.floor((Date.now() - t0) / 1000);
-      ui.timecode.textContent = `${pad2(Math.floor(s / 3600))}:${pad2(Math.floor((s % 3600) / 60))}:${pad2(s % 60)}`;
-    };
-    render();
-    window.setInterval(() => { if (inView && !document.hidden) render(); }, 1000);
-  }
 
   return {
     next,

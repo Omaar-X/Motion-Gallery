@@ -1,6 +1,6 @@
 <?php
 /**
- * Inner-page title block (Bodoni display heading, animated by motion.js via [data-hero-title]).
+ * Inner-page title block (Gloock display heading, animated by motion.js via [data-hero-title]).
  * Vars: $eyebrow, $lines (array of lines, *accent* supported), $intro, $meta (list<string>), $class
  */
 declare(strict_types=1);
@@ -14,7 +14,7 @@ $class = isset($class) ? ' ' . $class : '';
 <header class="page-head<?= e($class) ?>" data-section="head">
   <div class="container page-head__inner">
     <?php if (!empty($eyebrow)): ?>
-      <p class="eyebrow page-head__eyebrow" data-hero-fade><?= e($eyebrow) ?></p>
+      <p class="eyebrow page-head__eyebrow" data-hero-fade><?= e(numbered($eyebrow)) ?></p>
     <?php endif; ?>
 
     <h1 class="page-title display-xl" data-hero-title>

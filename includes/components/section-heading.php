@@ -12,7 +12,7 @@ $class = isset($class) ? ' ' . $class : '';
 ?>
 <header class="section-heading<?= e($class) ?>">
   <?php if (!empty($eyebrow)): ?>
-    <p class="eyebrow" data-reveal><?= e($eyebrow) ?></p>
+    <p class="eyebrow" data-reveal><?= e(numbered($eyebrow)) ?></p>
   <?php endif; ?>
   <<?= $tag ?> class="section-heading__title display-md" data-split="words"><?= rich($title ?? '') ?></<?= $tag ?>>
   <?php if (!empty($text)): ?>

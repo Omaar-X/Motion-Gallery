@@ -49,7 +49,7 @@ final class Forms
 
         return match ($page) {
             'homepage' => [
-                ['title' => 'Hero slider', 'help' => 'The full-screen opening of the website. Banners fill the screen; click the picture to choose what must stay visible.', 'fields' => [
+                ['title' => 'Hero slider', 'help' => 'The opening of the website: the title on the left, these pictures on the right. Click a picture to choose what must stay visible.', 'fields' => [
                     $f('hero:slides', 'list', 'Slides', ['item' => 'Slide', 'name' => 'title', 'max' => 40, 'keep' => $keep, 'thumb' => 'image', 'fields' => [
                         $f('image', 'image', 'Desktop banner', ['help' => 'Landscape, at least 2400 px wide is best.', 'focus' => 'focus', 'half' => true]),
                         $f('image_mobile', 'image', 'Mobile banner (optional)', ['help' => 'Portrait picture for phones.', 'half' => true]),
@@ -71,9 +71,31 @@ final class Forms
                     $f('hero:lede', 'area', 'Introduction', ['max' => 240]),
                 ], $cta('hero:primary_cta', 'First button'), $cta('hero:secondary_cta', 'Second button'))],
                 ['title' => 'Sections: order and visibility', 'help' => 'The hero always comes first.', 'fields' => [
-                    $f('home:sections', 'order', 'Homepage sections', ['options' => ['marquee' => 'Moving text (marquee)', 'statement' => 'Manifesto', 'collections' => 'Featured collections', 'featured' => 'Featured images', 'frames' => 'Frames',
+                    $f('home:sections', 'order', 'Homepage sections', ['options' => ['explore' => 'The collection (two pictures)', 'works' => 'Selected works', 'exhibition' => 'Featured exhibition (dark band)', 'marquee' => 'Moving text (marquee)', 'statement' => 'Manifesto', 'collections' => 'Featured collections', 'featured' => 'Featured images', 'frames' => 'Frames',
                         'feature' => 'Now showing', 'approach' => 'Approach', 'about' => 'Studio and statistics', 'quotes' => 'Quotes', 'cta' => 'Closing invitation'], 'defaults' => HOME_SECTIONS]),
                 ]],
+                ['title' => 'The collection (two pictures)', 'closed' => true, 'help' => 'Two pictures side by side, the first one wider, each with a title and one line beneath it. The whole picture is the link.', 'fields' => [
+                    $f('home:explore.heading', 'text', 'Section title', ['max' => 80, 'placeholder' => 'The collection']),
+                    $f('home:explore.cards', 'list', 'Cards', ['item' => 'Card', 'name' => 'title', 'max' => 4, 'thumb' => 'image', 'fields' => [
+                        $f('image', 'image', 'Picture', ['half' => true, 'focus' => 'focus']),
+                        $f('title', 'text', 'Title', ['max' => 40, 'required' => true, 'half' => true]),
+                        $f('text', 'text', 'Line under the title', ['max' => 100]),
+                        $f('href', 'link', 'The picture opens'),
+                        $f('alt', 'text', 'Alternative text of the picture', ['max' => 200]),
+                    ]]),
+                ]],
+                ['title' => 'Selected works', 'closed' => true, 'help' => 'Six pictures from the gallery: a tall one beside a wide one, a panorama, then three of one height. Choose them in that order (the third works best as a panorama). Each opens full screen with its title and description.', 'fields' => [
+                    $f('home:works.heading', 'text', 'Section title', ['max' => 80, 'placeholder' => 'Selected works']),
+                    $f('home:works.intro', 'text', 'Short line beside the title', ['max' => 160]),
+                    $f('home:works.ids', 'picks', 'Images', ['from' => 'gallery', 'max' => 6, 'help' => 'Best with six.']),
+                    $f('home:works.labels', 'lines', 'Captions under the pictures', ['max' => 60, 'rows' => 6, 'help' => 'One per row, in the same order as the images. An empty row shows the picture\'s own title.']),
+                ]],
+                ['title' => 'Featured exhibition (dark band)', 'closed' => true, 'fields' => array_merge([
+                    $f('home:exhibition.heading', 'text', 'Title', ['max' => 80, 'placeholder' => 'In the main hall']),
+                    $f('home:exhibition.text', 'area', 'Text', ['max' => 300]),
+                    $f('home:exhibition.image', 'image', 'Wide picture', ['focus' => 'home:exhibition.focus', 'help' => 'A wide landscape or panorama works best.']),
+                    $f('home:exhibition.alt', 'text', 'Alternative text of the picture', ['max' => 200]),
+                ], $cta('home:exhibition.cta', 'Link'))],
                 ['title' => 'Moving text (marquee)', 'closed' => true, 'fields' => [
                     $f('home:marquee', 'words', 'Words', ['max' => 40, 'items' => 20, 'help' => 'Separate with commas.']),
                     $f('motion:marquee_speed', 'range', 'Speed', ['min' => 0.3, 'max' => 3, 'step' => 0.1, 'default' => 1, 'unit' => '×']),
@@ -210,7 +232,7 @@ final class Forms
             ],
 
             'appearance' => [
-                ['title' => 'Colours', 'help' => 'The website is designed for a dark room: choose a dark background and light text.', 'fields' => [
+                ['title' => 'Colours', 'help' => 'The website is designed as a light gallery: choose a light background and dark text. The hero, the “Now showing” band, the footer and the picture viewer stay dark.', 'fields' => [
                     $f('appearance:primary', 'color', 'Primary (main buttons)', ['half' => true]), $f('appearance:accent', 'color', 'Accent (highlights, lines, symbols)', ['half' => true]),
                     $f('appearance:background', 'color', 'Background', ['half' => true]), $f('appearance:text', 'color', 'Text', ['half' => true]),
                 ]],
@@ -275,18 +297,16 @@ final class Forms
 
             'footer' => [
                 ['title' => 'Texts', 'fields' => [
-                    $f('site:tagline', 'text', 'Tagline', ['max' => 80, 'half' => true]), $f('site:location', 'text', 'City / country', ['max' => 100, 'half' => true]),
-                    $f('footer:explore_label', 'text', 'Heading of the links', ['max' => 30, 'default' => 'Explore', 'half' => true]), $f('footer:follow_label', 'text', 'Heading of the social links', ['max' => 30, 'default' => 'Follow', 'half' => true]),
-                    $f('footer:copyright', 'text', 'Copyright line', ['max' => 140, 'placeholder' => 'Motion Gallery. All rights reserved.', 'help' => 'The © and the current year are added automatically.']),
-                    $f('footer:note', 'text', 'Second line', ['max' => 200, 'default' => 'All photographs © the artist. Placeholder visuals shown until originals are added.']),
+                    $f('footer:note', 'text', 'Line under the name', ['max' => 200, 'default' => 'An online exhibition of contemporary art.']),
+                    $f('site:tagline', 'text', 'Tagline (also in the browser tab and at the bottom right)', ['max' => 80, 'half' => true]), $f('site:location', 'text', 'City / country', ['max' => 100, 'half' => true]),
+                    $f('footer:copyright', 'text', 'Copyright line', ['max' => 140, 'placeholder' => 'The Art House. All rights reserved.', 'help' => 'The © and the current year are added automatically.']),
                 ]],
                 ['title' => 'Social links', 'fields' => [
-                    $f('footer:show_social', 'toggle', 'Show social links in the footer', ['default' => true]),
+                    $f('footer:show_social', 'toggle', 'Show social icons in the footer', ['default' => true, 'help' => 'An icon appears only for a network with a real address, plus the email address of the Contact page.']),
                     $f('site:social', 'list', 'Order and further networks', ['item' => 'Link', 'name' => 'label', 'max' => 12, 'help' => 'Facebook, Instagram, LinkedIn and YouTube use the addresses of the Contact page.', 'fields' => [
                         $f('label', 'text', 'Name', ['max' => 30, 'required' => true, 'half' => true]), $f('url', 'url', 'Address', ['half' => true]), $f('visible', 'toggle', 'Shown', ['default' => true]),
                     ]]),
                 ]],
-                ['title' => 'Elements', 'fields' => [$f('footer:show_wordmark', 'toggle', 'Large outlined name', ['default' => true, 'half' => true]), $f('footer:show_top', 'toggle', '“Back to top” button', ['default' => true, 'half' => true])]],
             ],
 
             'seo' => [
@@ -718,12 +738,12 @@ final class Forms
     private static function checkColours(array $c, array &$errors): void
     {
         $c += Settings::group('appearance');
-        if (Settings::contrast($c['background'], '#ffffff') < 12) {
-            $errors['appearance:background'] = 'Background: this colour is too light for the design of the website. Please choose a darker one.';
+        if (Settings::contrast($c['background'], '#000000') < 12) {
+            $errors['appearance:background'] = 'Background: this colour is too dark for the design of the website. Please choose a lighter one.';
         } elseif (Settings::contrast($c['text'], $c['background']) < 7) {
-            $errors['appearance:text'] = 'Text: too little contrast with the background. Please choose a lighter colour.';
+            $errors['appearance:text'] = 'Text: too little contrast with the background. Please choose a darker colour.';
         } elseif (Settings::contrast($c['accent'], $c['background']) < 3) {
-            $errors['appearance:accent'] = 'Accent: hard to see on this background. Please choose a lighter colour.';
+            $errors['appearance:accent'] = 'Accent: hard to see on this background. Please choose a darker colour.';
         }
     }
 

@@ -1,6 +1,6 @@
 <?php
 /**
- * Fixed transparent header + full-screen mobile menu + search button (opens the search panel; a plain link to /search without JS).
+ * Fixed dark header (wordmark left and leading home, navigation centred, search right) + full-screen mobile menu + search button (opens the search panel; a plain link to /search without JS).
  * Vars: $active (navigation.json "key" of the current page; collection pages use "collections")
  */
 declare(strict_types=1);
@@ -61,7 +61,7 @@ $search = ($nav['search']['visible'] ?? true) !== false;
         <li style="--i:<?= (int) $i ?>">
           <a class="mobile-menu__link<?= $isActive ? ' is-active' : '' ?>" href="<?= e(safe_href($item['href'] ?? '/')) ?>" data-menu-link
              data-curtain-title="<?= e($item['label'] ?? '') ?>"<?= $isActive ? ' aria-current="page"' : '' ?>>
-            <span class="mobile-menu__num"><?= e(pad($i + 1)) ?></span>
+            
             <span class="mobile-menu__text"><?= e($item['label'] ?? '') ?></span>
           </a>
         </li>
